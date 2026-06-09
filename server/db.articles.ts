@@ -3,116 +3,84 @@ import { articles, syncJobs, type InsertArticle, type Article, type SyncJob } fr
 import { getDb } from "./db";
 
 /**
- * Parse Out of the Box RSS feed
+ * Parse RSS feed (generic parser for any RSS feed)
  */
-function parseOutOfTheBoxFeed(
-  text: string,
-  filterByAuthor: boolean = false
-): Array<{ title: string; excerpt: string; url: string; publishedAt?: Date; author?: string }> {
-  const articles: Array<{
-    title: string;
-    excerpt: string;
-    url: string;
-    publishedAt?: Date;
-    author?: string;
-  }> = [];
+function parseRSSFeed(xml: string): Array<{ title: string; link: string; description: string; author: string; publishedAt: Date }> {
+  const items: Array<{ title: string; link: string; description: string; author: string; publishedAt: Date }> = [];
+  
+  // Extract all <item> tags
+  const itemRegex = /<item[^>]*>[\s\S]*?<\/item>/g;
+  const itemMatches = xml.match(itemRegex) || [];
 
-  // Simple regex-based parsing for RSS items
-  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
-  let match;
-
-  while ((match = itemRegex.exec(text)) !== null) {
-    const itemContent = match[1];
-
-    // Extract author
-    const authorMatch = /<dc:creator><!\[CDATA\[([\s\S]*?)\]\]><\/dc:creator>|<dc:creator>([^<]+)<\/dc:creator>/.exec(
-      itemContent
-    );
-    const author = authorMatch ? (authorMatch[1] || authorMatch[2]) : "Out of the Box";
-
-    // Filter by author if requested
-    if (filterByAuthor && !author.toLowerCase().includes("gonçalo")) {
-      continue;
-    }
-
+  itemMatches.forEach((itemXml) => {
     // Extract title
-    const titleMatch = /<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>|<title>([^<]+)<\/title>/.exec(
-      itemContent
-    );
-    const title = titleMatch ? (titleMatch[1] || titleMatch[2]) : "";
+    const titleMatch = itemXml.match(/<title[^>]*>([^<]*)<\/title>/i);
+    const title: string = titleMatch?.[1]?.trim() || "";
 
-    // Extract description/excerpt
-    const descMatch = /<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>|<description>([^<]+)<\/description>/.exec(
-      itemContent
-    );
-    const description = descMatch ? (descMatch[1] || descMatch[2]) : "";
+    // Extract link
+    const linkMatch = itemXml.match(/<link[^>]*>([^<]*)<\/link>/i);
+    const link: string = linkMatch?.[1]?.trim() || "";
 
-    // Extract URL
-    const urlMatch = /<link>([^<]+)<\/link>/.exec(itemContent);
-    const url = urlMatch ? urlMatch[1] : "";
+    // Extract description
+    const descriptionMatch = itemXml.match(/<description[^>]*>([^<]*)<\/description>/i);
+    const description: string = descriptionMatch?.[1]?.trim() || "";
 
-    // Extract publish date
-    const pubDateMatch = /<pubDate>([^<]+)<\/pubDate>/.exec(itemContent);
-    const publishedAt = pubDateMatch ? new Date(pubDateMatch[1]) : undefined;
+    // Extract author (try dc:creator first, then author)
+    const creatorMatch = itemXml.match(/<dc:creator[^>]*>([^<]*)<\/dc:creator>/i);
+    const authorMatch = itemXml.match(/<author[^>]*>([^<]*)<\/author>/i);
+    const author: string = (creatorMatch?.[1] || authorMatch?.[1] || "").trim();
 
-    if (title && url) {
-      // Clean up excerpt (remove HTML tags and limit length)
-      const cleanExcerpt = description
-        .replace(/<[^>]*>/g, "")
-        .replace(/&nbsp;/g, " ")
-        .replace(/&quot;/g, '"')
-        .replace(/&amp;/g, "&")
-        .substring(0, 300);
+    // Extract pubDate
+    const pubDateMatch = itemXml.match(/<pubDate[^>]*>([^<]*)<\/pubDate>/i);
+    const pubDateStr = pubDateMatch?.[1]?.trim() || "";
+    const publishedAt: Date = pubDateStr ? new Date(pubDateStr) : new Date();
 
-      articles.push({
-        title: title.trim(),
-        excerpt: cleanExcerpt.trim(),
-        url: url.trim(),
-        publishedAt,
-        author,
-      });
+    if (title && link) {
+      items.push({ title, link, description, author, publishedAt });
     }
-  }
+  });
 
-  return articles;
+  return items;
 }
 
 /**
- * Fetch articles from Out of the Box RSS/API
- * Parses the RSS feed from Out of the Box blog - author filtered
+ * Fetch articles from Out of the Box (author-specific feed)
  */
-export async function fetchOutOfTheBoxArticles(): Promise<
-  Array<{ title: string; excerpt: string; url: string; publishedAt?: Date; author?: string }>
-> {
+export async function fetchOutOfTheBoxArticles(): Promise<Array<{ title: string; excerpt: string; url: string; source: string; author: string; publishedAt: Date }>> {
   try {
-    // Fetch RSS feed from Out of the Box - filtered by author
-    const response = await fetch("https://outofthebox.pt/author/goncalo-nascimento-rodrigues/feed/", {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-      },
-    });
+    const response = await fetch("https://outofthebox.pt/author/goncalo-nascimento-rodrigues/feed/");
 
     if (!response.ok) {
-      console.warn(`[Out of the Box] Failed to fetch RSS from author page: ${response.status}`);
-      // Fallback to main feed if author page fails
-      const fallbackResponse = await fetch("https://outofthebox.pt/feed/", {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        },
-      });
-      if (!fallbackResponse.ok) {
-        return [];
-      }
-      // Continue with fallback response
+      console.warn("[Out of the Box] Feed not available, trying main feed");
+      const fallbackResponse = await fetch("https://outofthebox.pt/feed/");
+      if (!fallbackResponse.ok) return [];
+      
       const text = await fallbackResponse.text();
-      return parseOutOfTheBoxFeed(text, true); // true = filter by author
+      const parsed = parseRSSFeed(text);
+      // Filter only articles by Gonçalo (case-insensitive)
+      return parsed
+        .filter(item => item.author.toLowerCase().includes("gonçalo"))
+        .map(item => ({
+          title: item.title,
+          excerpt: item.description || "",
+          url: item.link,
+          source: "Out of the Box",
+          author: item.author || "",
+          publishedAt: item.publishedAt,
+        }));
     }
 
     const text = await response.text();
-    // Parse with author filtering enabled (since we're on the author-specific feed)
-    const parsedArticles = parseOutOfTheBoxFeed(text, false);
-    console.log(`[Out of the Box] Fetched ${parsedArticles.length} articles from author feed`);
-    return parsedArticles;
+    const parsed = parseRSSFeed(text);
+    
+    return parsed.map(item => ({
+      title: item.title,
+      excerpt: item.description || "",
+      url: item.link,
+      source: "Out of the Box",
+      author: item.author || "",
+      publishedAt: item.publishedAt,
+    }));
   } catch (error) {
     console.error("[Out of the Box] Error fetching articles:", error);
     return [];
@@ -120,10 +88,106 @@ export async function fetchOutOfTheBoxArticles(): Promise<
 }
 
 /**
+ * Fetch articles from Doutor Finanças (author-specific)
+ */
+export async function fetchDoutorFinancasArticles(): Promise<Array<{ title: string; excerpt: string; url: string; source: string; author: string; publishedAt: Date }>> {
+  try {
+    const response = await fetch("https://www.doutorfinancas.pt/autor/goncalo-nascimento-rodrigues/");
+
+    if (!response.ok) return [];
+
+    const html = await response.text();
+    const articles: InsertArticle[] = [];
+
+    // Parse HTML for article links (Doutor Finanças uses article cards)
+    const articleRegex = /<article[^>]*>[\s\S]*?<\/article>/g;
+    const articleMatches = html.match(articleRegex) || [];
+
+    articleMatches.forEach((articleHtml) => {
+      // Extract title and link
+      const linkMatch = articleHtml.match(/<a[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/);
+      if (!linkMatch) return;
+
+      const link = linkMatch[1];
+      const title = linkMatch[2]?.trim() || "";
+
+      // Extract excerpt/description
+      const excerptMatch = articleHtml.match(/<p[^>]*class="[^"]*excerpt[^"]*"[^>]*>([^<]*)<\/p>/i);
+      const excerpt = excerptMatch?.[1]?.trim() || "";
+
+      // Extract date
+      const dateMatch = articleHtml.match(/<time[^>]*datetime="([^"]*)"[^>]*>/i);
+      const publishedAt = dateMatch?.[1] ? new Date(dateMatch[1]) : new Date();
+
+      if (title && link) {
+        articles.push({
+          title: title as string,
+          excerpt: excerpt as string,
+          url: (link.startsWith("http") ? link : `https://www.doutorfinancas.pt${link}`) as string,
+          source: "Doutor Finanças",
+          author: "Gonçalo Nascimento Rodrigues",
+          publishedAt: publishedAt as Date,
+        });
+      }
+    });
+
+    console.log(`[Doutor Finanças] Fetched ${articles.length} articles`);
+    return articles as Array<{ title: string; excerpt: string; url: string; source: string; author: string; publishedAt: Date }>;
+  } catch (error) {
+    console.error("[Doutor Finanças] Error fetching articles:", error);
+    return [];
+  }
+}
+
+/**
+ * Fetch articles from other sources (Idealista, imoVirtual, Massimo Forte)
+ * These are manually curated or fetched from available feeds
+ */
+export async function fetchOtherArticles(): Promise<Array<{ title: string; excerpt: string; url: string; source: string; author: string; publishedAt: Date }>> {
+  const articles: Array<{ title: string; excerpt: string; url: string; source: string; author: string; publishedAt: Date }> = [];
+
+  // Try to fetch from Idealista (if they have an RSS feed)
+  try {
+    const idealista = await fetch("https://www.idealista.com/news/author/goncalo-nascimento-rodrigues");
+    if (idealista.ok) {
+      const html = await idealista.text();
+      // Parse Idealista articles (would need specific selectors)
+      // For now, this is a placeholder
+    }
+  } catch (error) {
+    console.warn("[Idealista] Could not fetch articles");
+  }
+
+  // Try to fetch from imoVirtual
+  try {
+    const imoVirtual = await fetch("https://www.imovirtual.com/author/goncalo-nascimento-rodrigues");
+    if (imoVirtual.ok) {
+      const html = await imoVirtual.text();
+      // Parse imoVirtual articles
+    }
+  } catch (error) {
+    console.warn("[imoVirtual] Could not fetch articles");
+  }
+
+  // Try to fetch from Massimo Forte
+  try {
+    const massimoForte = await fetch("https://massimoforte.com/author/goncalo-nascimento-rodrigues");
+    if (massimoForte.ok) {
+      const html = await massimoForte.text();
+      // Parse Massimo Forte articles
+    }
+  } catch (error) {
+    console.warn("[Massimo Forte] Could not fetch articles");
+  }
+
+  return articles as Array<{ title: string; excerpt: string; url: string; source: string; author: string; publishedAt: Date }>;
+}
+
+/**
  * Insert or update articles in the database
  */
 export async function upsertArticles(
-  newArticles: Array<InsertArticle>
+  newArticles: Array<any>
 ): Promise<void> {
   const db = await getDb();
   if (!db) {
@@ -257,42 +321,12 @@ export async function getOrCreateSyncJob(
 }
 
 /**
- * Update sync job with task_uid and timestamps
+ * Get sync job by task UID
  */
-export async function updateSyncJob(
-  name: string,
-  updates: {
-    scheduleCronTaskUid?: string;
-    lastSyncAt?: Date;
-    nextSyncAt?: Date;
-    isEnabled?: number;
-  }
-): Promise<void> {
+export async function getSyncJobByTaskUid(taskUid: string): Promise<SyncJob | null> {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot update sync job: database not available");
-    return;
-  }
-
-  try {
-    await db
-      .update(syncJobs)
-      .set(updates)
-      .where(eq(syncJobs.name, name));
-  } catch (error) {
-    console.error("[Database] Failed to update sync job:", error);
-    throw error;
-  }
-}
-
-/**
- * Get sync job by task_uid
- */
-export async function getSyncJobByTaskUid(taskUid: string): Promise<SyncJob | undefined> {
-  const db = await getDb();
-  if (!db) {
-    console.warn("[Database] Cannot get sync job: database not available");
-    return undefined;
+    throw new Error("Database not available");
   }
 
   try {
@@ -302,9 +336,45 @@ export async function getSyncJobByTaskUid(taskUid: string): Promise<SyncJob | un
       .where(eq(syncJobs.scheduleCronTaskUid, taskUid))
       .limit(1);
 
-    return result[0];
+    return result[0] || null;
   } catch (error) {
-    console.error("[Database] Failed to get sync job by task_uid:", error);
+    console.error("[Database] Failed to get sync job by task UID:", error);
+    throw error;
+  }
+}
+
+/**
+ * Update sync job metadata
+ */
+export async function updateSyncJob(
+  name: string,
+  updates: { scheduleCronTaskUid?: string; nextSyncAt?: Date; lastSyncAt?: Date }
+): Promise<void> {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  try {
+    const setObj: any = {
+      updatedAt: new Date(),
+    };
+    if (updates.scheduleCronTaskUid !== undefined) {
+      setObj.scheduleCronTaskUid = updates.scheduleCronTaskUid;
+    }
+    if (updates.nextSyncAt !== undefined) {
+      setObj.nextSyncAt = updates.nextSyncAt;
+    }
+    if (updates.lastSyncAt !== undefined) {
+      setObj.lastSyncAt = updates.lastSyncAt;
+    }
+
+    await db
+      .update(syncJobs)
+      .set(setObj)
+      .where(eq(syncJobs.name, name));
+  } catch (error) {
+    console.error("[Database] Failed to update sync job:", error);
     throw error;
   }
 }

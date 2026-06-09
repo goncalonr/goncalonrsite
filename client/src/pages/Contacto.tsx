@@ -81,9 +81,23 @@ export default function Contacto() {
       } else {
         toast.error(result.message);
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Contact error:", error);
-      toast.error("Erro ao enviar mensagem. Por favor, tente novamente.");
+      // Extrair mensagem de erro do TRPC
+      if (error?.message) {
+        try {
+          const parsed = JSON.parse(error.message);
+          if (Array.isArray(parsed) && parsed[0]?.message) {
+            toast.error(parsed[0].message);
+          } else {
+            toast.error("Erro ao enviar mensagem. Por favor, tente novamente.");
+          }
+        } catch {
+          toast.error(error.message || "Erro ao enviar mensagem. Por favor, tente novamente.");
+        }
+      } else {
+        toast.error("Erro ao enviar mensagem. Por favor, tente novamente.");
+      }
     } finally {
       setLoading(false);
     }

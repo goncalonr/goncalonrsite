@@ -1,415 +1,257 @@
 /*
  * DESIGN: "Consultoria Premium"
- * Página de Artigos com filtro por plataforma e lista completa de publicações
- * Integrada com base de dados via tRPC
+ * Página de Artigos com integração de múltiplas fontes
  */
 
-import { useState, useEffect, useRef, useMemo } from "react";
-import { ExternalLink, Filter, Loader2, AlertCircle } from "lucide-react";
+import { useState, useMemo } from "react";
 import { trpc } from "@/lib/trpc";
+import { Calendar, ExternalLink, Loader2 } from "lucide-react";
 
-const HERO_BG =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310519663743757445/JUfqqZk7FjJcmvmEM29gGD/hero-bg-7XiqAvgKdLrMDZtKeF4erg.webp";
+const SERVICES_BG =
+  "https://d2xsxph8kpxj0f.cloudfront.net/310519663743757445/JUfqqZk7FjJcmvmEM29gGD/services-bg-JH9ukKKKMYdmTUM5vidAzb.webp";
 
-function useReveal() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const reveals = entry.target.querySelectorAll(".reveal");
-            reveals.forEach((r, i) => {
-              setTimeout(() => r.classList.add("visible"), i * 60);
-            });
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  return ref;
-}
-
-type Article = {
-  id: number;
-  title: string;
-  excerpt: string | null;
-  url: string;
-  source: string;
-  publishedAt: Date | null;
-  syncedAt: Date;
-};
-
-const SOURCES = ["Out of the Box", "Doutor Finanças", "Idealista", "Outros"];
+const SOURCES = [
+  { id: "all", label: "Todos" },
+  { id: "Out of the Box", label: "Out of the Box" },
+  { id: "Doutor Finanças", label: "Doutor Finanças" },
+  { id: "Outros", label: "Outros" },
+];
 
 export default function Artigos() {
-  const [selectedSource, setSelectedSource] = useState<string | null>(null);
-  const [showMore, setShowMore] = useState<{ [key: string]: boolean }>({});
-
-  const articlesRef = useReveal();
+  const [selectedSource, setSelectedSource] = useState<string>("all");
+  const [page, setPage] = useState(0);
 
   // Estabilizar o input para evitar cache misses
   const queryInput = useMemo(() => {
-    if (selectedSource) {
-      return { limit: 100, source: selectedSource };
-    }
-    return { limit: 100 };
-  }, [selectedSource]);
+    return {
+      source: selectedSource === "all" ? undefined : selectedSource,
+      limit: 12,
+      offset: page * 12,
+    };
+  }, [selectedSource, page]);
 
-  // Fetch articles from database
-  const { data: articlesData, isLoading, error, refetch } = trpc.articles.list.useQuery(queryInput);
+  // Fetch articles based on selected source
+  const { data: articlesData, isLoading, error } = trpc.articles.list.useQuery(queryInput);
 
-  // Renderizar diretamente dos dados sem estado intermediário
-  const displayedArticles = articlesData?.articles ?? [];
-
-  const handleShowMore = (source: string) => {
-    setShowMore((prev) => ({
-      ...prev,
-      [source]: !prev[source],
-    }));
+  const handleSourceChange = (source: string) => {
+    setSelectedSource(source);
+    setPage(0); // Reset to first page
   };
 
-  // Reset showMore quando muda o filtro
-  useEffect(() => {
-    setShowMore({});
-  }, [selectedSource]);
+  const formatDate = (date: Date | null | undefined) => {
+    if (!date) return "";
+    return new Intl.DateTimeFormat("pt-PT", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }).format(new Date(date));
+  };
 
-  const groupedArticles = displayedArticles.reduce(
-    (acc, article) => {
-      if (!acc[article.source]) {
-        acc[article.source] = [];
-      }
-      acc[article.source].push(article);
-      return acc;
-    },
-    {} as { [key: string]: Article[] }
-  );
+  const getSourceColor = (source: string) => {
+    switch (source) {
+      case "Out of the Box":
+        return "oklch(0.72 0.12 75)"; // Gold
+      case "Doutor Finanças":
+        return "oklch(0.22 0.06 250)"; // Navy
+      default:
+        return "oklch(0.52 0.02 250)"; // Gray
+    }
+  };
+
+  const displayedArticles = (articlesData?.articles || []);
 
   return (
     <div className="min-h-screen">
-      {/* ─── HERO ─── */}
+      {/* Page Header */}
       <section
-        className="relative min-h-[50vh] flex items-center"
+        className="relative py-28 md:py-36"
         style={{
-          backgroundImage: `url(${HERO_BG})`,
+          backgroundImage: `url(${SERVICES_BG})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(105deg, rgba(27,42,74,0.88) 0%, rgba(27,42,74,0.65) 55%, rgba(27,42,74,0.3) 100%)",
-          }}
-        />
-
-        <div className="container relative z-10 py-16">
-          <p
-            className="section-label mb-4"
-            style={{ color: "oklch(0.72 0.12 75)" }}
-          >
-            Publicações
-          </p>
+        <div className="absolute inset-0 bg-black/40"></div>
+        <div className="relative container max-w-6xl mx-auto px-4">
           <h1
-            className="font-display text-5xl md:text-6xl font-semibold leading-[1.1] mb-4"
+            className="font-display text-5xl md:text-6xl font-bold mb-4"
             style={{ color: "white" }}
           >
-            Artigos de Opinião e Análise
+            Artigos
           </h1>
-          <div
-            className="w-16 h-0.5"
-            style={{ background: "oklch(0.72 0.12 75)" }}
-          />
+          <p
+            className="font-body text-lg md:text-xl max-w-2xl"
+            style={{ color: "oklch(0.9 0.005 250)" }}
+          >
+            Análise e reflexão sobre mercado imobiliário, investimento e finanças
+          </p>
         </div>
       </section>
 
-      {/* ─── FILTRO ─── */}
-      <section
-        className="py-8 sticky top-0 z-40"
-        style={{ background: "white", borderBottom: "1px solid oklch(0.9 0.005 250)" }}
-      >
-        <div className="container">
-          <div className="flex items-center gap-4 overflow-x-auto pb-2">
-            <Filter size={18} style={{ color: "oklch(0.22 0.06 250)" }} />
-            <button
-              onClick={() => setSelectedSource(null)}
-              className="px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors"
-              style={{
-                background: !selectedSource ? "oklch(0.22 0.06 250)" : "transparent",
-                color: !selectedSource ? "white" : "oklch(0.22 0.06 250)",
-                border: !selectedSource ? "none" : "1px solid oklch(0.9 0.005 250)",
-              }}
-            >
-              Todos
-            </button>
+      {/* Filters */}
+      <section className="py-12 border-b" style={{ borderColor: "oklch(0.9 0.005 250)" }}>
+        <div className="container max-w-6xl mx-auto px-4">
+          <p
+            className="font-body text-xs font-bold tracking-widest uppercase mb-6"
+            style={{ color: "oklch(0.42 0.02 250)" }}
+          >
+            Filtrar por Fonte
+          </p>
+          <div className="flex flex-wrap gap-3">
             {SOURCES.map((source) => (
               <button
-                key={source}
-                onClick={() => setSelectedSource(source)}
-                className="px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors"
+                key={source.id}
+                onClick={() => handleSourceChange(source.id)}
+                className="px-4 py-2 rounded font-body text-sm font-semibold transition-all duration-200"
                 style={{
-                  background: selectedSource === source ? "oklch(0.72 0.12 75)" : "transparent",
-                  color: selectedSource === source ? "white" : "oklch(0.22 0.06 250)",
-                  border: selectedSource === source ? "none" : "1px solid oklch(0.9 0.005 250)",
+                  background:
+                    selectedSource === source.id
+                      ? "oklch(0.22 0.06 250)"
+                      : "oklch(0.96 0.003 250)",
+                  color:
+                    selectedSource === source.id
+                      ? "white"
+                      : "oklch(0.22 0.06 250)",
+                  border:
+                    selectedSource === source.id
+                      ? "2px solid oklch(0.72 0.12 75)"
+                      : "1px solid oklch(0.88 0.005 250)",
                 }}
               >
-                {source}
+                {source.label}
               </button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── ARTIGOS ─── */}
-      <section ref={articlesRef} className="py-16 md:py-24">
-        <div className="container">
+      {/* Articles Grid */}
+      <section className="py-16">
+        <div className="container max-w-6xl mx-auto px-4">
           {isLoading ? (
-            <div className="flex justify-center items-center py-20">
-              <Loader2 className="animate-spin" size={32} style={{ color: "oklch(0.72 0.12 75)" }} />
+            <div className="flex items-center justify-center py-16">
+              <Loader2 className="w-8 h-8 animate-spin" style={{ color: "oklch(0.72 0.12 75)" }} />
             </div>
           ) : error ? (
-            <div className="text-center py-20">
-              <div className="flex justify-center mb-4">
-                <AlertCircle size={48} style={{ color: "oklch(0.62 0.25 29)" }} />
-              </div>
-              <p style={{ color: "oklch(0.52 0.02 250)", marginBottom: "1rem" }}>
-                Erro ao carregar artigos. Por favor, tente novamente.
-              </p>
-              <button
-                onClick={() => refetch()}
-                className="px-6 py-2 text-sm font-semibold transition-colors"
-                style={{
-                  background: "oklch(0.72 0.12 75)",
-                  color: "white",
-                  border: "none",
-                  borderRadius: "4px",
-                  cursor: "pointer",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background =
-                    "oklch(0.65 0.12 75)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.background =
-                    "oklch(0.72 0.12 75)";
-                }}
-              >
-                Tentar Novamente
-              </button>
-            </div>
-          ) : displayedArticles.length === 0 ? (
-            <div className="text-center py-20">
-              <p style={{ color: "oklch(0.52 0.02 250)" }}>
-                Nenhum artigo encontrado para esta categoria.
+            <div
+              className="p-8 rounded border text-center"
+              style={{
+                background: "oklch(0.96 0.003 250)",
+                borderColor: "oklch(0.88 0.005 250)",
+                color: "oklch(0.22 0.06 250)",
+              }}
+            >
+              <p className="font-body text-sm">
+                Erro ao carregar artigos. Por favor, tente novamente mais tarde.
               </p>
             </div>
-          ) : (
-            <div className="space-y-12">
-              {selectedSource ? (
-                // Single source view
-                <div>
-                  <h2
-                    className="font-display text-2xl font-semibold mb-6"
-                    style={{ color: "oklch(0.22 0.06 250)" }}
-                  >
-                    {selectedSource}
-                  </h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {displayedArticles.map((article, i) => (
-                      <a
-                        key={article.id}
-                        href={article.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="reveal article-card block bg-white p-6 group"
+          ) : !displayedArticles || displayedArticles.length === 0 ? (
+            <div
+              className="p-8 rounded border text-center"
+              style={{
+                background: "oklch(0.96 0.003 250)",
+                borderColor: "oklch(0.88 0.005 250)",
+                color: "oklch(0.52 0.02 250)",
+              }}
+            >
+              <p className="font-body text-sm">Nenhum artigo encontrado nesta categoria.</p>
+            </div>
+          ) : displayedArticles && displayedArticles.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {displayedArticles.map((article: any) => (
+                <a
+                  key={article.id}
+                  href={article.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rounded overflow-hidden transition-all duration-300 hover:shadow-lg"
+                  style={{
+                    background: "white",
+                    border: "1px solid oklch(0.9 0.005 250)",
+                  }}
+                >
+                  <div className="p-6 h-full flex flex-col">
+                    {/* Source Badge */}
+                    <div className="mb-4">
+                      <span
+                        className="inline-block px-3 py-1 rounded text-xs font-bold tracking-widest uppercase"
                         style={{
-                          border: "1px solid oklch(0.9 0.005 250)",
-                          transitionDelay: `${i * 60}ms`,
-                          textDecoration: "none",
+                          background: getSourceColor(article.source) + "20",
+                          color: getSourceColor(article.source),
                         }}
                       >
-                        <h3
-                          className="font-display text-lg font-semibold mb-3 leading-snug group-hover:text-[oklch(0.72_0.12_75)] transition-colors duration-200"
-                          style={{ color: "oklch(0.22 0.06 250)" }}
-                        >
-                          {article.title}
-                        </h3>
-                        {article.excerpt && (
-                          <p
-                            className="font-body text-sm leading-relaxed mb-4"
-                            style={{ color: "oklch(0.52 0.02 250)" }}
-                          >
-                            {article.excerpt}
-                          </p>
-                        )}
-                        <div className="flex items-center justify-between">
-                          <span
-                            className="font-body text-xs"
-                            style={{ color: "oklch(0.72 0.01 250)" }}
-                          >
-                            {article.publishedAt
-                              ? new Date(article.publishedAt).toLocaleDateString("pt-PT", {
-                                  year: "numeric",
-                                  month: "short",
-                                  day: "numeric",
-                                })
-                              : "Data desconhecida"}
-                          </span>
-                          <ExternalLink
-                            size={14}
-                            style={{ color: "oklch(0.72 0.12 75)" }}
-                            className="group-hover:translate-x-1 transition-transform duration-200"
-                          />
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                // All sources view with grouping
-                Object.entries(groupedArticles).map(([source, articles]) => (
-                  <div key={source}>
-                    <h2
-                      className="font-display text-2xl font-semibold mb-6"
+                        {article.source}
+                      </span>
+                    </div>
+
+                    {/* Title */}
+                    <h3
+                      className="font-display text-lg font-semibold mb-3 line-clamp-3 group-hover:text-opacity-80 transition-colors"
                       style={{ color: "oklch(0.22 0.06 250)" }}
                     >
-                      {source}
-                    </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {articles.slice(0, 3).map((article, i) => (
-                        <a
-                          key={article.id}
-                          href={article.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="reveal article-card block bg-white p-6 group"
-                          style={{
-                            border: "1px solid oklch(0.9 0.005 250)",
-                            transitionDelay: `${i * 60}ms`,
-                            textDecoration: "none",
-                          }}
+                      {article.title}
+                    </h3>
+
+                    {/* Excerpt */}
+                    {article.excerpt && (
+                      <p
+                        className="font-body text-sm mb-4 line-clamp-2 flex-grow"
+                        style={{ color: "oklch(0.52 0.02 250)" }}
+                      >
+                        {article.excerpt}
+                      </p>
+                    )}
+
+                    {/* Footer */}
+                    <div className="flex items-center justify-between pt-4 border-t" style={{ borderColor: "oklch(0.9 0.005 250)" }}>
+                      <div className="flex items-center gap-2">
+                        <Calendar size={14} style={{ color: "oklch(0.72 0.12 75)" }} />
+                        <span
+                          className="font-body text-xs"
+                          style={{ color: "oklch(0.52 0.02 250)" }}
                         >
-                          <h3
-                            className="font-display text-lg font-semibold mb-3 leading-snug group-hover:text-[oklch(0.72_0.12_75)] transition-colors duration-200"
-                            style={{ color: "oklch(0.22 0.06 250)" }}
-                          >
-                            {article.title}
-                          </h3>
-                          {article.excerpt && (
-                            <p
-                              className="font-body text-sm leading-relaxed mb-4"
-                              style={{ color: "oklch(0.52 0.02 250)" }}
-                            >
-                              {article.excerpt}
-                            </p>
-                          )}
-                          <div className="flex items-center justify-between">
-                            <span
-                              className="font-body text-xs"
-                              style={{ color: "oklch(0.72 0.01 250)" }}
-                            >
-                              {article.publishedAt
-                                ? new Date(article.publishedAt).toLocaleDateString("pt-PT", {
-                                    year: "numeric",
-                                    month: "short",
-                                    day: "numeric",
-                                  })
-                                : "Data desconhecida"}
-                            </span>
-                            <ExternalLink
-                              size={14}
-                              style={{ color: "oklch(0.72 0.12 75)" }}
-                              className="group-hover:translate-x-1 transition-transform duration-200"
-                            />
-                          </div>
-                        </a>
-                      ))}
+                          {formatDate(article.publishedAt)}
+                        </span>
+                      </div>
+                      <ExternalLink size={16} style={{ color: "oklch(0.72 0.12 75)" }} />
                     </div>
-                    {articles.length > 3 && (
-                      <div className="mt-4">
-                        <button
-                          onClick={() => handleShowMore(source)}
-                          className="font-body text-sm font-semibold transition-colors"
-                          style={{
-                            color: "oklch(0.22 0.06 250)",
-                            background: "none",
-                            border: "none",
-                            cursor: "pointer",
-                          }}
-                          onMouseEnter={(e) => {
-                            (e.currentTarget as HTMLButtonElement).style.color =
-                              "oklch(0.72 0.12 75)";
-                          }}
-                          onMouseLeave={(e) => {
-                            (e.currentTarget as HTMLButtonElement).style.color =
-                              "oklch(0.22 0.06 250)";
-                          }}
-                        >
-                          {showMore[source] ? "Ver Menos" : `Ver Mais (${articles.length - 3})`}
-                        </button>
-                      </div>
-                    )}
-                    {showMore[source] && (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-                        {articles.slice(3).map((article, i) => (
-                          <a
-                            key={article.id}
-                            href={article.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="article-card block bg-white p-6 group"
-                            style={{
-                              border: "1px solid oklch(0.9 0.005 250)",
-                              textDecoration: "none",
-                            }}
-                          >
-                            <h3
-                              className="font-display text-lg font-semibold mb-3 leading-snug group-hover:text-[oklch(0.72_0.12_75)] transition-colors duration-200"
-                              style={{ color: "oklch(0.22 0.06 250)" }}
-                            >
-                              {article.title}
-                            </h3>
-                            {article.excerpt && (
-                              <p
-                                className="font-body text-sm leading-relaxed mb-4"
-                                style={{ color: "oklch(0.52 0.02 250)" }}
-                              >
-                                {article.excerpt}
-                              </p>
-                            )}
-                            <div className="flex items-center justify-between">
-                              <span
-                                className="font-body text-xs"
-                                style={{ color: "oklch(0.72 0.01 250)" }}
-                              >
-                                {article.publishedAt
-                                  ? new Date(article.publishedAt).toLocaleDateString("pt-PT", {
-                                      year: "numeric",
-                                      month: "short",
-                                      day: "numeric",
-                                    })
-                                  : "Data desconhecida"}
-                              </span>
-                              <ExternalLink
-                                size={14}
-                                style={{ color: "oklch(0.72 0.12 75)" }}
-                                className="group-hover:translate-x-1 transition-transform duration-200"
-                              />
-                            </div>
-                          </a>
-                        ))}
-                      </div>
-                    )}
                   </div>
-                ))
-              )}
+                </a>
+              ))}
+            </div>
+          ) : null}
+
+          {/* Pagination */}
+          {displayedArticles && displayedArticles.length > 0 && (
+            <div className="flex justify-center gap-4 mt-12">
+              <button
+                onClick={() => setPage(Math.max(0, page - 1))}
+                disabled={page === 0}
+                className="px-6 py-2 rounded font-body text-sm font-semibold transition-all duration-200 disabled:opacity-50"
+                style={{
+                  background: "oklch(0.22 0.06 250)",
+                  color: "white",
+                }}
+              >
+                Anterior
+              </button>
+              <span
+                className="px-4 py-2 font-body text-sm"
+                style={{ color: "oklch(0.52 0.02 250)" }}
+              >
+                Página {page + 1}
+              </span>
+              <button
+                onClick={() => setPage(page + 1)}
+                disabled={!displayedArticles || displayedArticles.length < 12}
+                className="px-6 py-2 rounded font-body text-sm font-semibold transition-all duration-200 disabled:opacity-50"
+                style={{
+                  background: "oklch(0.22 0.06 250)",
+                  color: "white",
+                }}
+              >
+                Próxima
+              </button>
             </div>
           )}
         </div>

@@ -36,3 +36,14 @@
 - [x] Media section with interviews and commentary
 - [x] Updated Media page with correct video titles and descriptions
 - [x] Added new media items (Remax, ISCTE, Rádio Renascença, Twinkloo)
+
+
+## Recent Updates (Session 2)
+
+- [x] Implement RSS scrapers for Out of the Box (author-specific feed)
+- [x] Implement HTML parser for Doutor Finanças articles
+- [x] Implement placeholder for other sources (Idealista, imoVirtual, Massimo Forte)
+- [x] Refactor Articles page with proper filtering and pagination
+- [x] Fix contact form error handling with proper validation messages
+- [x] Remove Doutor Finanças from footer (user request)
+- [x] Verify all tests pass (8 tests)

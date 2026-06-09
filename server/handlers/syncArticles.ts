@@ -3,6 +3,7 @@ import { parse as parseCookie } from "cookie";
 import { COOKIE_NAME } from "@shared/const";
 import { sdk } from "../_core/sdk";
 import { getSyncJobByTaskUid, updateSyncJob, fetchOutOfTheBoxArticles, upsertArticles } from "../db.articles";
+import { type InsertArticle } from "../../drizzle/schema";
 
 /**
  * Handler for /api/scheduled/sync-articles
@@ -52,15 +53,15 @@ export async function syncArticlesHandler(req: Request, res: Response) {
     // Insert articles into database
     const articlesToInsert = newArticles.map((article) => ({
       title: article.title,
-      excerpt: article.excerpt,
+      excerpt: article.excerpt as string,
       url: article.url,
       source: syncJob.source,
-      author: article.author,
+      author: article.author as string,
       publishedAt: article.publishedAt,
       syncedAt: new Date(),
     }));
 
-    await upsertArticles(articlesToInsert);
+    await upsertArticles(articlesToInsert as InsertArticle[]);
 
     // Update sync job
     await updateSyncJob(syncJob.name, {
