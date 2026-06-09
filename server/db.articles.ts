@@ -1,4 +1,4 @@
-import { eq, desc, and } from "drizzle-orm";
+import { eq, desc, and, ne, isNull, not } from "drizzle-orm";
 import { articles, syncJobs, type InsertArticle, type Article, type SyncJob } from "../drizzle/schema";
 import { getDb } from "./db";
 
@@ -109,8 +109,9 @@ export async function fetchOutOfTheBoxArticles(): Promise<
     }
 
     const text = await response.text();
-    const parsedArticles = parseOutOfTheBoxFeed(text);
-    console.log(`[Out of the Box] Fetched ${parsedArticles.length} articles`);
+    // Parse with author filtering enabled (since we're on the author-specific feed)
+    const parsedArticles = parseOutOfTheBoxFeed(text, false);
+    console.log(`[Out of the Box] Fetched ${parsedArticles.length} articles from author feed`);
     return parsedArticles;
   } catch (error) {
     console.error("[Out of the Box] Error fetching articles:", error);
@@ -170,7 +171,7 @@ export async function getArticlesBySource(
     return await db
       .select()
       .from(articles)
-      .where(eq(articles.source, source))
+      .where(and(eq(articles.source, source), ne(articles.author, ""), not(isNull(articles.author))))
       .orderBy(desc(articles.publishedAt))
       .limit(limit)
       .offset(offset);
@@ -182,6 +183,7 @@ export async function getArticlesBySource(
 
 /**
  * Get all articles, ordered by published date
+ * Only returns articles with an author (filters out unattributed articles)
  */
 export async function getAllArticles(
   limit: number = 100,
@@ -197,6 +199,7 @@ export async function getAllArticles(
     return await db
       .select()
       .from(articles)
+      .where(and(ne(articles.author, ""), not(isNull(articles.author))))
       .orderBy(desc(articles.publishedAt))
       .limit(limit)
       .offset(offset);
