@@ -4,14 +4,93 @@ import { getDb } from "./db";
 
 /**
  * Fetch articles from Out of the Box RSS/API
- * This is a placeholder - in production, you'd parse RSS or call an API
+ * Parses the RSS feed from Out of the Box blog
  */
 export async function fetchOutOfTheBoxArticles(): Promise<
-  Array<{ title: string; excerpt: string; url: string; publishedAt?: Date }>
+  Array<{ title: string; excerpt: string; url: string; publishedAt?: Date; author?: string }>
 > {
-  // TODO: Implement RSS parsing or API call to Out of the Box
-  // For now, return empty array - this will be called by the sync job
-  return [];
+  try {
+    // Fetch RSS feed from Out of the Box
+    const response = await fetch("https://outofthebox.pt/feed/", {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      },
+    });
+
+    if (!response.ok) {
+      console.warn(`[Out of the Box] Failed to fetch RSS: ${response.status}`);
+      return [];
+    }
+
+    const text = await response.text();
+
+    // Parse RSS XML
+    const articles: Array<{
+      title: string;
+      excerpt: string;
+      url: string;
+      publishedAt?: Date;
+      author?: string;
+    }> = [];
+
+    // Simple regex-based parsing for RSS items
+    const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+    let match;
+
+    while ((match = itemRegex.exec(text)) !== null) {
+      const itemContent = match[1];
+
+      // Extract title
+      const titleMatch = /<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>|<title>([^<]+)<\/title>/.exec(
+        itemContent
+      );
+      const title = titleMatch ? (titleMatch[1] || titleMatch[2]) : "";
+
+      // Extract description/excerpt
+      const descMatch = /<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>|<description>([^<]+)<\/description>/.exec(
+        itemContent
+      );
+      const description = descMatch ? (descMatch[1] || descMatch[2]) : "";
+
+      // Extract URL
+      const urlMatch = /<link>([^<]+)<\/link>/.exec(itemContent);
+      const url = urlMatch ? urlMatch[1] : "";
+
+      // Extract publish date
+      const pubDateMatch = /<pubDate>([^<]+)<\/pubDate>/.exec(itemContent);
+      const publishedAt = pubDateMatch ? new Date(pubDateMatch[1]) : undefined;
+
+      // Extract author
+      const authorMatch = /<dc:creator><!\[CDATA\[([\s\S]*?)\]\]><\/dc:creator>|<dc:creator>([^<]+)<\/dc:creator>/.exec(
+        itemContent
+      );
+      const author = authorMatch ? (authorMatch[1] || authorMatch[2]) : "Out of the Box";
+
+      if (title && url) {
+        // Clean up excerpt (remove HTML tags and limit length)
+        const cleanExcerpt = description
+          .replace(/<[^>]*>/g, "")
+          .replace(/&nbsp;/g, " ")
+          .replace(/&quot;/g, '"')
+          .replace(/&amp;/g, "&")
+          .substring(0, 300);
+
+        articles.push({
+          title: title.trim(),
+          excerpt: cleanExcerpt.trim(),
+          url: url.trim(),
+          publishedAt,
+          author,
+        });
+      }
+    }
+
+    console.log(`[Out of the Box] Fetched ${articles.length} articles`);
+    return articles;
+  } catch (error) {
+    console.error("[Out of the Box] Error fetching articles:", error);
+    return [];
+  }
 }
 
 /**
