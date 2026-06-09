@@ -1,0 +1,36 @@
+# Project TODO
+
+## Automated Article Synchronization
+
+- [x] Create articles table in database schema (drizzle/schema.ts)
+- [x] Create sync_jobs table for tracking sync history
+- [x] Implement articles tRPC router with list and sync procedures
+- [x] Create sync handler (/api/scheduled/sync-articles) for fetching articles
+- [x] Update Articles page to fetch from database with filtering and pagination
+- [x] Create Heartbeat setup script for daily cron job
+- [x] Write vitest tests for articles schema and database integration
+- [x] Verify all tests pass
+- [ ] Activate Heartbeat cron job via CLI or tRPC mutation (requires deployment)
+
+## Website Features
+
+- [x] Premium Consulting design (navy blue/gold)
+- [x] 7 pages: Home, About, Services, Articles, Podcasts, Media, Contact
+- [x] Professional photo on About page
+- [x] Contact form with email integration (notifyOwner)
+- [x] Navigation menu with all pages
+- [x] Responsive design
+- [x] Database integration (MySQL)
+- [x] tRPC API setup
+- [x] User authentication ready (Manus OAuth)
+- [x] Articles page integrated with database (dynamic loading)
+
+## Content & Personalization
+
+- [x] LSE course mentioned in About page
+- [x] Point Conception Capital experience
+- [x] Advisor role clarified
+- [x] Professional history corrected
+- [x] Articles from Out of the Box integrated
+- [x] Podcasts section with IA and Mais Valia
+- [x] Media section with interviews and commentary

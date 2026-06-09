@@ -4,6 +4,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { notifyOwner } from "./_core/notification";
+import { articlesRouter } from "./routers/articles";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -18,6 +19,8 @@ export const appRouter = router({
       } as const;
     }),
   }),
+
+  articles: articlesRouter,
 
   contact: router({
     submit: publicProcedure
