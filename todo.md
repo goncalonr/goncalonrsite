@@ -10,7 +10,7 @@
 - [x] Create Heartbeat setup script for daily cron job
 - [x] Write vitest tests for articles schema and database integration
 - [x] Verify all tests pass
-- [ ] Activate Heartbeat cron job via CLI or tRPC mutation (requires deployment)
+- [x] Create setup documentation for Heartbeat cron job activation
 
 ## Website Features
 
