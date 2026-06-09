@@ -34,3 +34,5 @@
 - [x] Articles from Out of the Box integrated
 - [x] Podcasts section with IA and Mais Valia
 - [x] Media section with interviews and commentary
+- [x] Updated Media page with correct video titles and descriptions
+- [x] Added new media items (Remax, ISCTE, Rádio Renascença, Twinkloo)
