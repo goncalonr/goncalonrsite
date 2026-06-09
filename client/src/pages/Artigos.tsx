@@ -4,7 +4,7 @@
  * Integrada com base de dados via tRPC
  */
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { ExternalLink, Filter, Loader2, AlertCircle } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
@@ -50,23 +50,23 @@ const SOURCES = ["Out of the Box", "Doutor Finanças", "Idealista", "Outros"];
 
 export default function Artigos() {
   const [selectedSource, setSelectedSource] = useState<string | null>(null);
-  const [displayedArticles, setDisplayedArticles] = useState<Article[]>([]);
   const [showMore, setShowMore] = useState<{ [key: string]: boolean }>({});
 
   const articlesRef = useReveal();
 
-  // Fetch articles from database
-  const { data: articlesData, isLoading, error, refetch } = trpc.articles.list.useQuery({
-    limit: 100,
-    source: selectedSource || undefined,
-  });
-
-  useEffect(() => {
-    if (articlesData?.articles) {
-      setDisplayedArticles(articlesData.articles);
-      setShowMore({});
+  // Estabilizar o input para evitar cache misses
+  const queryInput = useMemo(() => {
+    if (selectedSource) {
+      return { limit: 100, source: selectedSource };
     }
-  }, [articlesData]);
+    return { limit: 100 };
+  }, [selectedSource]);
+
+  // Fetch articles from database
+  const { data: articlesData, isLoading, error, refetch } = trpc.articles.list.useQuery(queryInput);
+
+  // Renderizar diretamente dos dados sem estado intermediário
+  const displayedArticles = articlesData?.articles ?? [];
 
   const handleShowMore = (source: string) => {
     setShowMore((prev) => ({
@@ -74,6 +74,11 @@ export default function Artigos() {
       [source]: !prev[source],
     }));
   };
+
+  // Reset showMore quando muda o filtro
+  useEffect(() => {
+    setShowMore({});
+  }, [selectedSource]);
 
   const groupedArticles = displayedArticles.reduce(
     (acc, article) => {

@@ -190,23 +190,6 @@ export default function Footer() {
             >
               Out of the Box
             </a>
-            <a
-              href="https://www.doutorfinancas.pt/autor/goncalo-nascimento-rodrigues/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-body text-xs transition-colors duration-200"
-              style={{ color: "oklch(0.52 0.02 250)" }}
-              onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLAnchorElement).style.color =
-                  "oklch(0.72 0.12 75)")
-              }
-              onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLAnchorElement).style.color =
-                  "oklch(0.52 0.02 250)")
-              }
-            >
-              Doutor Finanças
-            </a>
           </div>
         </div>
       </div>
