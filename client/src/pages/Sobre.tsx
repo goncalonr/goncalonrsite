@@ -156,15 +156,25 @@ export default function Sobre() {
       {/* Bio */}
       <section ref={bioRef} className="py-20 md:py-28" style={{ background: "white" }}>
         <div className="container">
-          <div className="max-w-3xl mx-auto">
-            <p className="reveal section-label mb-4">Biografia</p>
-            <h2
-              className="reveal font-display text-3xl md:text-4xl font-semibold mb-8"
-              style={{ color: "oklch(0.22 0.06 250)" }}
-            >
-              Uma carreira construída na intersecção das Finanças e do Imobiliário
-            </h2>
-            <div className="reveal space-y-5 font-body text-base leading-relaxed" style={{ color: "oklch(0.38 0.02 250)" }}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+            {/* Photo */}
+            <div className="reveal md:col-span-1 flex justify-center">
+              <img
+                src="/manus-storage/IMG_9680_4c91bebd.webp"
+                alt="Gonçalo Nascimento Rodrigues"
+                className="w-full max-w-xs rounded-lg shadow-lg"
+              />
+            </div>
+            {/* Content */}
+            <div className="md:col-span-2">
+              <p className="reveal section-label mb-4">Biografia</p>
+              <h2
+                className="reveal font-display text-3xl md:text-4xl font-semibold mb-8"
+                style={{ color: "oklch(0.22 0.06 250)" }}
+              >
+                Uma carreira construída na interseção das Finanças e do Imobiliário
+              </h2>
+              <div className="reveal space-y-5 font-body text-base leading-relaxed" style={{ color: "oklch(0.38 0.02 250)" }}>
               <p>
                 Gonçalo Nascimento Rodrigues é Consultor em Finanças Imobiliárias, com uma
                 carreira construída ao longo de quase três décadas na intersecção das
@@ -218,6 +228,7 @@ export default function Sobre() {
                 convidado em entrevistas, comentários e conferências sobre o mercado
                 imobiliário português.
               </p>
+            </div>
             </div>
           </div>
         </div>

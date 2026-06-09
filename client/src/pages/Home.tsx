@@ -17,9 +17,6 @@ const SERVICES_BG =
 const PODCAST_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663743757445/JUfqqZk7FjJcmvmEM29gGD/podcast-bg-UG7SeC6t644RNw2v4jjJ2w.webp";
 
-const PROFILE_IMG =
-  "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80&fit=crop";
-
 const featuredArticles = [
   {
     title: "Quem te avisa teu amigo é",
@@ -139,7 +136,7 @@ export default function Home() {
               className="section-label mb-5"
               style={{ color: "oklch(0.72 0.12 75)" }}
             >
-              Consultor · Finanças &amp; Investimentos Imobiliários
+              Consultor · Finanças & Investimentos Imobiliários
             </p>
             <h1
               className="font-display text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.1] mb-6"
@@ -261,7 +258,7 @@ export default function Home() {
               />
               <p className="reveal font-body text-base leading-relaxed mb-4" style={{ color: "oklch(0.38 0.02 250)" }}>
                 Gonçalo Nascimento Rodrigues é Consultor em Finanças Imobiliárias, tendo
-                trabalhado em empresas como <strong>Ernst &amp; Young</strong>,{" "}
+                trabalhado em empresas como <strong>Ernst & Young</strong>,{" "}
                 <strong>Colliers International</strong> e <strong>Essentia</strong>. É
                 Coordenador e Docente numa Pós-Graduação em Investimentos Imobiliários no{" "}
                 <strong>ISCTE Executive Education</strong>.
@@ -509,13 +506,13 @@ export default function Home() {
               className="reveal section-label mb-4"
               style={{ color: "oklch(0.72 0.12 75)" }}
             >
-              Media &amp; Podcasts
+              Media & Podcasts
             </p>
             <h2
               className="reveal font-display text-4xl md:text-5xl font-semibold mb-5"
               style={{ color: "white" }}
             >
-              Podcast Mais Valia &amp; Entrevistas
+              Podcast Mais Valia & Entrevistas
             </h2>
             <div
               className="reveal w-12 h-0.5 mb-6"
@@ -538,7 +535,7 @@ export default function Home() {
               imobiliário, e em entrevistas em programas como{" "}
               <em>O Fundador Podcast</em>.
             </p>
-            <Link href="/media">
+            <Link href="/podcasts">
               <button
                 className="reveal flex items-center gap-2 px-7 py-3.5 font-body text-sm font-bold tracking-widest uppercase transition-all duration-200"
                 style={{

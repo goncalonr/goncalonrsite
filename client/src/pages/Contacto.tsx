@@ -5,6 +5,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Linkedin, Youtube, Mail, MapPin, Send, CheckCircle } from "lucide-react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 const SERVICES_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663743757445/JUfqqZk7FjJcmvmEM29gGD/services-bg-JH9ukKKKMYdmTUM5vidAzb.webp";
@@ -58,14 +60,33 @@ export default function Contacto() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const contactMutation = trpc.contact.submit.useMutation();
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate form submission
-    setTimeout(() => {
+
+    try {
+      const result = await contactMutation.mutateAsync({
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+      });
+
+      if (result.success) {
+        setSubmitted(true);
+        toast.success(result.message);
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        toast.error(result.message);
+      }
+    } catch (error) {
+      console.error("Contact error:", error);
+      toast.error("Erro ao enviar mensagem. Por favor, tente novamente.");
+    } finally {
       setLoading(false);
-      setSubmitted(true);
-    }, 1200);
+    }
   };
 
   const inputStyle = {
