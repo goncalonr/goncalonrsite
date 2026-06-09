@@ -3,90 +3,115 @@ import { articles, syncJobs, type InsertArticle, type Article, type SyncJob } fr
 import { getDb } from "./db";
 
 /**
+ * Parse Out of the Box RSS feed
+ */
+function parseOutOfTheBoxFeed(
+  text: string,
+  filterByAuthor: boolean = false
+): Array<{ title: string; excerpt: string; url: string; publishedAt?: Date; author?: string }> {
+  const articles: Array<{
+    title: string;
+    excerpt: string;
+    url: string;
+    publishedAt?: Date;
+    author?: string;
+  }> = [];
+
+  // Simple regex-based parsing for RSS items
+  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+  let match;
+
+  while ((match = itemRegex.exec(text)) !== null) {
+    const itemContent = match[1];
+
+    // Extract author
+    const authorMatch = /<dc:creator><!\[CDATA\[([\s\S]*?)\]\]><\/dc:creator>|<dc:creator>([^<]+)<\/dc:creator>/.exec(
+      itemContent
+    );
+    const author = authorMatch ? (authorMatch[1] || authorMatch[2]) : "Out of the Box";
+
+    // Filter by author if requested
+    if (filterByAuthor && !author.toLowerCase().includes("gonçalo")) {
+      continue;
+    }
+
+    // Extract title
+    const titleMatch = /<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>|<title>([^<]+)<\/title>/.exec(
+      itemContent
+    );
+    const title = titleMatch ? (titleMatch[1] || titleMatch[2]) : "";
+
+    // Extract description/excerpt
+    const descMatch = /<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>|<description>([^<]+)<\/description>/.exec(
+      itemContent
+    );
+    const description = descMatch ? (descMatch[1] || descMatch[2]) : "";
+
+    // Extract URL
+    const urlMatch = /<link>([^<]+)<\/link>/.exec(itemContent);
+    const url = urlMatch ? urlMatch[1] : "";
+
+    // Extract publish date
+    const pubDateMatch = /<pubDate>([^<]+)<\/pubDate>/.exec(itemContent);
+    const publishedAt = pubDateMatch ? new Date(pubDateMatch[1]) : undefined;
+
+    if (title && url) {
+      // Clean up excerpt (remove HTML tags and limit length)
+      const cleanExcerpt = description
+        .replace(/<[^>]*>/g, "")
+        .replace(/&nbsp;/g, " ")
+        .replace(/&quot;/g, '"')
+        .replace(/&amp;/g, "&")
+        .substring(0, 300);
+
+      articles.push({
+        title: title.trim(),
+        excerpt: cleanExcerpt.trim(),
+        url: url.trim(),
+        publishedAt,
+        author,
+      });
+    }
+  }
+
+  return articles;
+}
+
+/**
  * Fetch articles from Out of the Box RSS/API
- * Parses the RSS feed from Out of the Box blog
+ * Parses the RSS feed from Out of the Box blog - author filtered
  */
 export async function fetchOutOfTheBoxArticles(): Promise<
   Array<{ title: string; excerpt: string; url: string; publishedAt?: Date; author?: string }>
 > {
   try {
-    // Fetch RSS feed from Out of the Box
-    const response = await fetch("https://outofthebox.pt/feed/", {
+    // Fetch RSS feed from Out of the Box - filtered by author
+    const response = await fetch("https://outofthebox.pt/author/goncalo-nascimento-rodrigues/feed/", {
       headers: {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
       },
     });
 
     if (!response.ok) {
-      console.warn(`[Out of the Box] Failed to fetch RSS: ${response.status}`);
-      return [];
+      console.warn(`[Out of the Box] Failed to fetch RSS from author page: ${response.status}`);
+      // Fallback to main feed if author page fails
+      const fallbackResponse = await fetch("https://outofthebox.pt/feed/", {
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        },
+      });
+      if (!fallbackResponse.ok) {
+        return [];
+      }
+      // Continue with fallback response
+      const text = await fallbackResponse.text();
+      return parseOutOfTheBoxFeed(text, true); // true = filter by author
     }
 
     const text = await response.text();
-
-    // Parse RSS XML
-    const articles: Array<{
-      title: string;
-      excerpt: string;
-      url: string;
-      publishedAt?: Date;
-      author?: string;
-    }> = [];
-
-    // Simple regex-based parsing for RSS items
-    const itemRegex = /<item>([\s\S]*?)<\/item>/g;
-    let match;
-
-    while ((match = itemRegex.exec(text)) !== null) {
-      const itemContent = match[1];
-
-      // Extract title
-      const titleMatch = /<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>|<title>([^<]+)<\/title>/.exec(
-        itemContent
-      );
-      const title = titleMatch ? (titleMatch[1] || titleMatch[2]) : "";
-
-      // Extract description/excerpt
-      const descMatch = /<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>|<description>([^<]+)<\/description>/.exec(
-        itemContent
-      );
-      const description = descMatch ? (descMatch[1] || descMatch[2]) : "";
-
-      // Extract URL
-      const urlMatch = /<link>([^<]+)<\/link>/.exec(itemContent);
-      const url = urlMatch ? urlMatch[1] : "";
-
-      // Extract publish date
-      const pubDateMatch = /<pubDate>([^<]+)<\/pubDate>/.exec(itemContent);
-      const publishedAt = pubDateMatch ? new Date(pubDateMatch[1]) : undefined;
-
-      // Extract author
-      const authorMatch = /<dc:creator><!\[CDATA\[([\s\S]*?)\]\]><\/dc:creator>|<dc:creator>([^<]+)<\/dc:creator>/.exec(
-        itemContent
-      );
-      const author = authorMatch ? (authorMatch[1] || authorMatch[2]) : "Out of the Box";
-
-      if (title && url) {
-        // Clean up excerpt (remove HTML tags and limit length)
-        const cleanExcerpt = description
-          .replace(/<[^>]*>/g, "")
-          .replace(/&nbsp;/g, " ")
-          .replace(/&quot;/g, '"')
-          .replace(/&amp;/g, "&")
-          .substring(0, 300);
-
-        articles.push({
-          title: title.trim(),
-          excerpt: cleanExcerpt.trim(),
-          url: url.trim(),
-          publishedAt,
-          author,
-        });
-      }
-    }
-
-    console.log(`[Out of the Box] Fetched ${articles.length} articles`);
-    return articles;
+    const parsedArticles = parseOutOfTheBoxFeed(text);
+    console.log(`[Out of the Box] Fetched ${parsedArticles.length} articles`);
+    return parsedArticles;
   } catch (error) {
     console.error("[Out of the Box] Error fetching articles:", error);
     return [];
