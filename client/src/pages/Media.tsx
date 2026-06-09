@@ -61,19 +61,19 @@ const mediaItems: MediaItem[] = [
     type: "tv",
   },
   {
-    title: "No Final de Contas",
-    program: "Podcast Doutor Finanças",
-    description: "Episódio do podcast nacional Doutor Finanças sobre temas de finanças e imobiliário.",
-    date: "2025",
-    url: "https://www.doutorfinancas.pt/",
-    type: "podcast",
-  },
-  {
     title: "Ciclos do Mercado Imobiliário",
     program: "O Fundador Podcast",
     description: "Entrevista aprofundada sobre os ciclos do mercado imobiliário, as suas dinâmicas e o que os investidores devem saber.",
     date: "2025",
     url: "https://www.youtube.com/watch?v=PwAaQMR95yY",
+    type: "podcast",
+  },
+  {
+    title: "No Final de Contas",
+    program: "Podcast Doutor Finanças",
+    description: "Episódio do podcast nacional Doutor Finanças sobre temas de finanças e imobiliário.",
+    date: "2024",
+    url: "https://www.youtube.com/watch?v=vSMXeLJU-0U",
     type: "podcast",
   },
   {
