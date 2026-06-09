@@ -37,6 +37,20 @@ function useReveal() {
 const timeline = [
   {
     period: "Presente",
+    role: "Mentor e Produtor",
+    org: "Podcast IA — Imobiliário Alavancado",
+    description:
+      "Mentor e produtor do podcast IA – Imobiliário Alavancado, dedicado ao impacto da inteligência artificial no setor imobiliário.",
+  },
+  {
+    period: "Presente",
+    role: "Advisor",
+    org: "Point Conception",
+    description:
+      "Advisor em Point Conception, consultoria especializada em finanças e investimentos imobiliários.",
+  },
+  {
+    period: "Presente",
     role: "Consultor em Finanças Imobiliárias",
     org: "OTBX — Consultoria em Finanças Imobiliárias",
     description:
@@ -73,6 +87,10 @@ const timeline = [
 ];
 
 const education = [
+  {
+    degree: "Curso de Real Estate Economics and Finance",
+    institution: "London School of Economics and Political Science (LSE)",
+  },
   {
     degree: "Master em Gestão e Finanças Imobiliárias",
     institution: "ISCTE Business School",
@@ -149,7 +167,7 @@ export default function Sobre() {
             <div className="reveal space-y-5 font-body text-base leading-relaxed" style={{ color: "oklch(0.38 0.02 250)" }}>
               <p>
                 Gonçalo Nascimento Rodrigues é Consultor em Finanças Imobiliárias, com uma
-                carreira construída ao longo de mais de duas décadas na intersecção das
+                carreira construída ao longo de quase três décadas na intersecção das
                 finanças e do mercado imobiliário. Trabalhou em empresas de referência como
                 a <strong>Ernst &amp; Young</strong>, a{" "}
                 <strong>Colliers International</strong> e a <strong>Essentia</strong>,
@@ -160,12 +178,15 @@ export default function Sobre() {
                 É Coordenador e Docente da Pós-Graduação em Investimentos Imobiliários no{" "}
                 <strong>ISCTE Executive Education</strong>, onde forma profissionais do
                 setor, e exerce atividade como perito avaliador de imóveis desde 2009, com
-                inscrição na CMVM (AVFII/09/046) e membro da ANAI.
+                inscrição na CMVM (AVFII/09/046) e membro da ANAI. É também{" "}
+                <strong>Advisor</strong> na <strong>Point Conception</strong>.
               </p>
               <p>
-                Detém um master em Gestão e Finanças Imobiliárias e um master em Finanças,
-                ambos pelo ISCTE Business School, além de uma licenciatura em Gestão de
-                Empresas pela Universidade Católica Portuguesa.
+                Detém um Curso de Real Estate Economics and Finance pela London School of
+                Economics and Political Science (LSE), um master em Gestão e Finanças
+                Imobiliárias e um master em Finanças, ambos pelo ISCTE Business School, além
+                de uma licenciatura em Gestão de Empresas pela Universidade Católica
+                Portuguesa.
               </p>
               <p>
                 É fundador e autor do blogue{" "}
@@ -178,7 +199,7 @@ export default function Sobre() {
                   Out of the Box
                 </a>
                 , onde partilha análises e reflexões sobre o mercado imobiliário português,
-                e colabora regularmente com publicações como o{" "}
+                e colaborou com publicações como o{" "}
                 <a
                   href="https://www.doutorfinancas.pt/autor/goncalo-nascimento-rodrigues/"
                   target="_blank"
@@ -190,11 +211,12 @@ export default function Sobre() {
                 , o Idealista e outras plataformas do setor.
               </p>
               <p>
-                É anfitrião do podcast{" "}
-                <strong>Mais Valia</strong> (Doutor Finanças) e do podcast{" "}
-                <strong>IA</strong> (Out of the Box), e participa regularmente como
-                convidado em entrevistas e conferências sobre o mercado imobiliário
-                português.
+                Foi anfitrião do podcast <strong>Mais Valia</strong> (Doutor Finanças) e é
+                atualmente mentor e produtor do podcast{" "}
+                <strong>IA – Imobiliário Alavancado</strong>, dedicado ao impacto da
+                inteligência artificial no setor imobiliário. Participa regularmente como
+                convidado em entrevistas, comentários e conferências sobre o mercado
+                imobiliário português.
               </p>
             </div>
           </div>

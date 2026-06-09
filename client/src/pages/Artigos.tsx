@@ -143,20 +143,84 @@ const articles: Article[] = [
   },
   // Out of the Box
   {
+    title: "O regresso do capital na hotelaria europeia",
+    excerpt: "Um estudo recente da Savills sobre o mercado hoteleiro europeu confirma uma tendência que já vinha a ganhar força nos últimos anos.",
+    date: "12 Mai 2026",
+    source: "Out of the Box",
+    url: "https://outofthebox.pt/o-regresso-do-capital-na-hotelaria-europeia/",
+    tag: "Hotelaria",
+  },
+  {
+    title: "Perspetivas do imobiliário global para 2026",
+    excerpt: "2026 começa com um sinal claro: o mercado está a estabilizar. A mensagem central do Global Real Estate Perspective da JLL para 2026 é simples.",
+    date: "3 Mar 2026",
+    source: "Out of the Box",
+    url: "https://outofthebox.pt/perspetivas-do-imobiliario-global-para-2026/",
+    tag: "Mercado Global",
+  },
+  {
     title: "Investimento Imobiliário retoma em 2026",
-    excerpt: "Análise sobre a retoma do investimento imobiliário em Portugal para 2026.",
+    excerpt: "O investimento imobiliário global deverá aumentar 15% no próximo ano, graças à estabilização das avaliações e ao reforço da procura.",
     date: "3 Fev 2026",
     source: "Out of the Box",
-    url: "https://outofthebox.pt/tag/goncalo-nascimento-rodrigues/",
-    tag: "Mercado Imobiliário",
+    url: "https://outofthebox.pt/investimento-imobiliario-retoma-2026/",
+    tag: "Investimento",
+  },
+  {
+    title: "Estratégias oportunísticas crescem no imobiliário",
+    excerpt: "A Preqin reuniu, num key findings snapshot, os principais destaques do mercado de private equity, venture capital e real estate.",
+    date: "13 Jan 2026",
+    source: "Out of the Box",
+    url: "https://outofthebox.pt/estrategias-oportunisticas-crescem-no-imobiliario/",
+    tag: "Estratégia",
+  },
+  {
+    title: "Procura estrangeira por casas de férias em Espanha cai em 2025",
+    excerpt: "Segundo dados da Spanish Property Insight, a procura por casas de férias por parte de estrangeiros cai em 2025.",
+    date: "13 Nov 2025",
+    source: "Out of the Box",
+    url: "https://outofthebox.pt/procura-estrangeira-por-casas-de-ferias-em-espanha-cai/",
+    tag: "Mercados Internacionais",
   },
   {
     title: "Imobiliário: bolha ou refúgio?",
-    excerpt: "Reflexão sobre se o mercado imobiliário português representa uma bolha especulativa ou um refúgio de valor.",
-    date: "2025",
+    excerpt: "A subida contínua dos preços da habitação em Portugal levanta a típica questão – teremos uma bolha imobiliária?",
+    date: "6 Nov 2025",
     source: "Out of the Box",
-    url: "https://outofthebox.pt/tag/goncalo-nascimento-rodrigues/",
-    tag: "Mercado Imobiliário",
+    url: "https://outofthebox.pt/imobiliario-bolha-ou-refugio/",
+    tag: "Mercado Português",
+  },
+  {
+    title: "Hotelaria na Europa em 2025: lições para Portugal",
+    excerpt: "O relatório H1 2025 European Hotel Transactions da HVS mostra que o mercado europeu de hotéis manteve um nível de transações robusto.",
+    date: "16 Out 2025",
+    source: "Out of the Box",
+    url: "https://outofthebox.pt/hotelaria-europa-2025/",
+    tag: "Hotelaria",
+  },
+  {
+    title: "Habitação: depois da subida, onde estão os mercados vulneráveis?",
+    excerpt: "O UBS Global Real Estate Bubble Index 2025 revela sinais de contenção nos mercados residenciais globais.",
+    date: "9 Out 2025",
+    source: "Out of the Box",
+    url: "https://outofthebox.pt/habitacao-depois-da-subida-onde-estao-os-mercados-imobiliarios-vulneraveis/",
+    tag: "Mercado Global",
+  },
+  {
+    title: "Habitação Espanha: Preços em máximos nominais, vendas estáveis",
+    excerpt: "Vendas estáveis no agregado, divergência regional. O mercado de habitação em Espanha mantém uma tendência de alta.",
+    date: "11 Set 2025",
+    source: "Out of the Box",
+    url: "https://outofthebox.pt/espanha-2t-2025-precos-maximos-nominais-vendas-estaveis/",
+    tag: "Mercados Internacionais",
+  },
+  {
+    title: "Lançar o mercado de arrendamento acessível em Portugal",
+    excerpt: "Portugal atravessa uma crise habitacional que exige soluções inovadoras — especialmente no arrendamento acessível.",
+    date: "3 Jul 2025",
+    source: "Out of the Box",
+    url: "https://outofthebox.pt/arrendamento-acessivel-portugal/",
+    tag: "Habitação",
   },
   // Idealista
   {
@@ -165,15 +229,6 @@ const articles: Article[] = [
     date: "Jun 2023",
     source: "Idealista",
     url: "https://www.idealista.pt/news/imobiliario/habitacao/2023/06/19/58301-imobiliario-em-2023-e-um-mercado-em-mudanca-que-exige-adaptacao",
-    tag: "Mercado",
-  },
-  // Imovirtual
-  {
-    title: "AproximoCast #1 — Impacto da COVID-19 no Mercado Imobiliário",
-    excerpt: "Primeiro episódio do AproximoCast, onde Gonçalo Nascimento Rodrigues analisa o impacto da pandemia no mercado imobiliário português.",
-    date: "2020",
-    source: "Imovirtual",
-    url: "https://www.imovirtual.com/noticias/relatorio-de-precos/aproximocast-1-goncalo-nascimento-rodrigues-impacto-da-covid-19-no-mercado-imobiliario-id223/",
     tag: "Mercado",
   },
   // Casafari
@@ -187,13 +242,12 @@ const articles: Article[] = [
   },
 ];
 
-const sources = ["Todos", "Doutor Finanças", "Out of the Box", "Idealista", "Imovirtual", "Casafari"];
+const sources = ["Todos", "Doutor Finanças", "Out of the Box", "Idealista", "Casafari"];
 
 const sourceColors: Record<string, string> = {
   "Doutor Finanças": "oklch(0.45 0.15 250)",
   "Out of the Box": "oklch(0.42 0.12 145)",
   "Idealista": "oklch(0.55 0.18 30)",
-  "Imovirtual": "oklch(0.48 0.18 200)",
   "Casafari": "oklch(0.42 0.15 175)",
 };
 
@@ -236,7 +290,7 @@ export default function Artigos() {
             style={{ color: "rgba(255,255,255,0.8)" }}
           >
             Artigos de opinião e análise publicados no Doutor Finanças, Out of the Box,
-            Idealista, Imovirtual e outras plataformas do setor imobiliário.
+            Idealista, Casafari e outras plataformas do setor imobiliário.
           </p>
         </div>
       </section>
@@ -359,7 +413,6 @@ export default function Artigos() {
               {[
                 { label: "Doutor Finanças", url: "https://www.doutorfinancas.pt/autor/goncalo-nascimento-rodrigues/" },
                 { label: "Out of the Box", url: "https://outofthebox.pt/author/goncalo-nascimento-rodrigues/" },
-                { label: "Idealista", url: "https://www.idealista.pt/news/" },
                 { label: "LinkedIn", url: "https://pt.linkedin.com/in/goncalonascimentorodrigues" },
               ].map((link) => (
                 <a

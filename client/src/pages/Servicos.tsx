@@ -58,7 +58,6 @@ const services = [
       "Avaliação para fundos de investimento imobiliário",
       "Avaliação para entidades bancárias e financeiras",
       "Avaliação para investidores privados e institucionais",
-      "Relatórios de avaliação para processos judiciais",
       "Estudos de valor para operações de M&A",
     ],
   },
@@ -68,7 +67,7 @@ const services = [
     description:
       "Elaboração de estudos de mercado detalhados para apoio à tomada de decisão em projetos de promoção e investimento imobiliário. Análise de tendências, métricas de mercado e benchmarking competitivo.",
     details: [
-      "Estudos de mercado residencial, comercial e logístico",
+      "Estudos de mercado residencial, comercial e turístico",
       "Análise de tendências e ciclos de mercado",
       "Benchmarking e análise competitiva",
       "Relatórios de posicionamento de produto",
