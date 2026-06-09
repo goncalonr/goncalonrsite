@@ -37,20 +37,6 @@ function useReveal() {
 const timeline = [
   {
     period: "Presente",
-    role: "Mentor e Produtor",
-    org: "Podcast IA — Imobiliário Alavancado",
-    description:
-      "Mentor e produtor do podcast IA – Imobiliário Alavancado, dedicado ao impacto da inteligência artificial no setor imobiliário.",
-  },
-  {
-    period: "Presente",
-    role: "Advisor",
-    org: "Point Conception",
-    description:
-      "Advisor em Point Conception, consultoria especializada em finanças e investimentos imobiliários.",
-  },
-  {
-    period: "Presente",
     role: "Consultor em Finanças Imobiliárias",
     org: "OTBX — Consultoria em Finanças Imobiliárias",
     description:
@@ -62,6 +48,20 @@ const timeline = [
     org: "ISCTE Executive Education",
     description:
       "Coordenador e docente da Pós-Graduação em Investimentos Imobiliários no ISCTE Executive Education.",
+  },
+  {
+    period: "Presente",
+    role: "Mentor e Produtor",
+    org: "Podcast IA — Imobiliário Alavancado",
+    description:
+      "Mentor e produtor do podcast IA – Imobiliário Alavancado.",
+  },
+  {
+    period: "Presente",
+    role: "Advisor",
+    org: "Point Conception Capital",
+    description:
+      "Advisor em Point Conception Capital, consultoria especializada em finanças e investimentos imobiliários.",
   },
   {
     period: "Anterior",
@@ -179,7 +179,7 @@ export default function Sobre() {
                 <strong>ISCTE Executive Education</strong>, onde forma profissionais do
                 setor, e exerce atividade como perito avaliador de imóveis desde 2009, com
                 inscrição na CMVM (AVFII/09/046) e membro da ANAI. É também{" "}
-                <strong>Advisor</strong> na <strong>Point Conception</strong>.
+              É também <strong>Advisor</strong> na <strong>Point Conception Capital</strong>.
               </p>
               <p>
                 Detém um Curso de Real Estate Economics and Finance pela London School of

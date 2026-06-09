@@ -36,26 +36,58 @@ function useReveal() {
 
 const iaEpisodes = [
   {
+    ep: "Ep. 8",
+    title: "O Mercado de Habitação Premium em Portugal",
+    description: "Análise do mais recente estudo da Porta da Frente | Christie's sobre o mercado high-end de habitação em Portugal.",
+    date: "2026",
+    url: "https://open.spotify.com/episode/7uNX4Ny2eh2z0bV4IFQ2Qv",
+  },
+  {
+    ep: "Ep. 7",
+    title: "Estudos de Mercado",
+    description: "Como se deve realizar um estudo de mercado imobiliário e a sua importância na análise de projetos de investimento.",
+    date: "2026",
+    url: "https://open.spotify.com/episode/2apPWA85a3zk5gjeGj1USS",
+  },
+  {
+    ep: "Ep. 6",
+    title: "Como angariar FSBO's?",
+    description: "Como angariar FSBO's – For Sale By Owners – e qual a importância da partilha na mediação imobiliária.",
+    date: "2026",
+    url: "https://open.spotify.com/episode/5SHAYym42f5nuJ3KxaDiNm",
+  },
+  {
+    ep: "Ep. 5",
+    title: "Investimento em Buy-to-Let",
+    description: "Análise dos principais aspetos do investimento em habitação para arrendamento e as regras essenciais a seguir.",
+    date: "2026",
+    url: "https://open.spotify.com/episode/7Gk5CGZmgtHaTlMzdrvl2V",
+  },
+  {
+    ep: "Ep. 4",
+    title: "Inflação e Imobiliário",
+    description: "Como reage o mercado imobiliário em momentos de inflação elevada e qual o impacto das taxas de juro.",
+    date: "2026",
+    url: "https://open.spotify.com/episode/0B6k4TLnihw9nmaWjOAqQ7",
+  },
+  {
     ep: "Ep. 3",
-    title: "Gonçalo Abreu — IA e o Imobiliário",
-    guest: "Gonçalo Abreu, co-Founder da Alfredo AI",
-    description: "Conversa sobre o papel da inteligência artificial no mercado imobiliário e como as ferramentas de IA estão a transformar o setor.",
-    date: "2025",
-    url: "https://open.spotify.com/show/7uzLc21cZ2SN4DBx3k0NjR",
+    title: "Habitação: oferta vs. procura",
+    description: "Debate sobre a evolução da oferta e procura habitacional em Portugal e os seus efeitos no mercado.",
+    date: "2026",
+    url: "https://open.spotify.com/episode/1k7RxPgXRhXK6y6pZiOr9B",
   },
   {
     ep: "Ep. 2",
-    title: "Episódio 2 — Podcast IA",
-    guest: "",
-    description: "Segundo episódio do podcast IA, explorando a intersecção entre tecnologia e imobiliário.",
-    date: "2025",
-    url: "https://open.spotify.com/show/7uzLc21cZ2SN4DBx3k0NjR",
+    title: "Habitação Social ou Subsídios de Renda?",
+    description: "Qual a melhor forma de providenciar habitação a segmentos de mercado com menos recursos económicos.",
+    date: "2026",
+    url: "https://open.spotify.com/episode/4U6y8ahHdGoY77YC1Udh8U",
   },
   {
     ep: "Ep. 1",
     title: "Estreia do Podcast IA",
-    guest: "",
-    description: "Primeiro episódio do podcast IA – Imobiliário Alavancado, dedicado ao impacto da inteligência artificial no setor imobiliário.",
+    description: "Primeiro episódio do podcast IA – Imobiliário Alavancado.",
     date: "2025",
     url: "https://open.spotify.com/show/7uzLc21cZ2SN4DBx3k0NjR",
   },
@@ -63,35 +95,54 @@ const iaEpisodes = [
 
 const maisValiaEpisodes = [
   {
+    ep: "Ep. 6",
+    title: "Fundos de Investimento Imobiliário",
+    guest: "Frederico Arruda Moreira, Partner e CEO da Sociedade Gestora Refundos",
+    description: "Conversa sobre os diferentes tipos de fundos, regime fiscal e regulatório de um tipo de investimento em crescimento.",
+    date: "2026",
+    url: "https://open.spotify.com/episode/0VrDXSPAhGX51GoCYwR6YA",
+  },
+  {
+    ep: "Ep. 5",
+    title: "A Crise de Acessibilidade na Habitação",
+    guest: "Víctor Reis, arquiteto e consultor técnico sénior no IHRU",
+    description: "Reflexão sobre as políticas que levaram à atual crise de habitação e possíveis soluções.",
+    date: "2026",
+    url: "https://open.spotify.com/episode/7pDsOBi2fNpZtkQxl2H1vX",
+  },
+  {
+    ep: "Ep. 4",
+    title: "Habitação de Segmento Alto",
+    guest: "João Cília, EO Porta da Frente / Christie's",
+    description: "Análise das categorias affluent, premium e luxo, desafios e oportunidades num segmento em crescimento.",
+    date: "2026",
+    url: "https://open.spotify.com/episode/6Qy6jdGdFwU0ZZmfvfzjuM",
+  },
+  {
     ep: "Ep. 3",
-    title: "Gonçalo Abreu — A tecnologia não vai substituir o humano",
+    title: "Tecnologia no Imobiliário",
     guest: "Gonçalo Abreu, co-Founder da Alfredo AI",
-    description: "Uma conversa que aborda o papel da tecnologia no imobiliário e como a IA pode complementar o trabalho dos profissionais do setor.",
-    date: "Set 2025",
-    url: "https://www.doutorfinancas.pt/imobiliario/podcast-mais-valia-com-goncalo-abreu-a-tecnologia-nao-vai-substituir-o-humano/",
+    description: "Conversa sobre o papel da tecnologia no desenvolvimento do setor e as tendências da inteligência artificial.",
+    date: "2025",
+    url: "https://open.spotify.com/episode/4DCYuSkjrfjKSrJdRbwUqk",
   },
   {
     ep: "Ep. 2",
-    title: "Sérgio Ângelo — O mercado de mediação imobiliária",
-    guest: "Sérgio Ângelo, broker da Remax Expogroup",
-    description: "Conversa sobre o mercado de mediação imobiliária, os desafios do setor e as oportunidades para profissionais e investidores.",
+    title: "Mediação Imobiliária",
+    guest: "Sérgio Ângelo, Broker da Remax ExpoGroup",
+    description: "Temas relacionados com a evolução do mercado, tendências e desafios do setor imobiliário.",
     date: "2025",
-    url: "https://www.facebook.com/drfinancas/videos/1241801127507565/",
+    url: "https://open.spotify.com/episode/4DCYuSkjrfjKSrJdRbwUqk",
   },
   {
     ep: "Ep. 1",
-    title: "Estreia do Podcast Mais Valia",
-    guest: "",
-    description: "Primeiro episódio do podcast Mais Valia, dedicado ao setor imobiliário e conduzido por Gonçalo Nascimento Rodrigues.",
+    title: "Tendências de Mercado",
+    guest: "Patrícia Barão, partner para a área residencial na DILS",
+    description: "Conversa sobre a evolução do mercado, principais tendências e desafios do setor imobiliário.",
     date: "2025",
-    url: "https://www.doutorfinancas.pt/autor/goncalo-nascimento-rodrigues/",
+    url: "https://open.spotify.com/episode/6X0E6RDUHYgpUgcHH4YI2a",
   },
 ];
-
-const typeIcon: Record<string, React.ReactElement> = {
-  podcast: <Mic size={14} />,
-  spotify: <Music size={14} />,
-};
 
 export default function Podcasts() {
   const iaRef = useReveal();
@@ -154,9 +205,9 @@ export default function Podcasts() {
               </h2>
               <div className="reveal w-10 h-0.5 mb-5" style={{ background: "oklch(0.72 0.12 75)" }} />
               <p className="reveal font-body text-base leading-relaxed max-w-xl" style={{ color: "oklch(0.42 0.02 250)" }}>
-                Podcast dedicado ao impacto da inteligência artificial no setor imobiliário.
-                Conversas com especialistas em tecnologia e imobiliário sobre o futuro do
-                setor, as oportunidades e os desafios da transformação digital.
+                Podcast do Out of the Box com episódios sobre análise de mercado, estudos
+                imobiliários, investimento, inflação e habitação, com recurso a inteligência
+                artificial e conhecimento especializado.
               </p>
             </div>
             <div className="reveal flex-shrink-0">
@@ -215,14 +266,6 @@ export default function Podcasts() {
                 >
                   {ep.title}
                 </h3>
-                {ep.guest && (
-                  <p
-                    className="font-body text-xs font-bold mb-3"
-                    style={{ color: "oklch(0.72 0.12 75)" }}
-                  >
-                    {ep.guest}
-                  </p>
-                )}
                 <p
                   className="font-body text-sm leading-relaxed mb-4"
                   style={{ color: "oklch(0.52 0.02 250)" }}
@@ -265,7 +308,7 @@ export default function Podcasts() {
             </div>
             <div className="reveal flex-shrink-0">
               <a
-                href="https://www.doutorfinancas.pt/autor/goncalo-nascimento-rodrigues/"
+                href="https://open.spotify.com/show/2UkBxChGfXc74io2D9ak2U"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-5 py-2.5 font-body text-xs font-bold tracking-widest uppercase transition-all duration-200"

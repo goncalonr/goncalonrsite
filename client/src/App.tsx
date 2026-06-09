@@ -16,7 +16,7 @@ import Sobre from "./pages/Sobre";
 import Servicos from "./pages/Servicos";
 import Artigos from "./pages/Artigos";
 import Podcasts from "./pages/Podcasts";
-import Comentarios from "./pages/Comentarios";
+import Media from "./pages/Media";
 import Contacto from "./pages/Contacto";
 import { useEffect } from "react";
 
@@ -40,7 +40,7 @@ function Router() {
           <Route path="/servicos" component={Servicos} />
           <Route path="/artigos" component={Artigos} />
           <Route path="/podcasts" component={Podcasts} />
-          <Route path="/comentarios" component={Comentarios} />
+          <Route path="/media" component={Media} />
           <Route path="/contacto" component={Contacto} />
           <Route path="/404" component={NotFound} />
           <Route component={NotFound} />
