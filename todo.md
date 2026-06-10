@@ -80,6 +80,7 @@
 - [x] Inserted 22 total articles (10 Out of the Box + 12 Doutor Finanças)
 - [x] Validated page displays correctly with all filters (Todos, Out of the Box, Doutor Finanças, Outros)
 - [x] Tested pagination navigation (Anterior/Próxima buttons)
+- [x] Corrected publication dates for all Out of the Box articles from RSS feed
 - [x] All tests pass (8 tests)
 - [ ] Add articles from Massimo Forte, imoVirtual, Idealista (Outros category)
 - [ ] Publish website and activate Heartbeat cron job for daily sync
