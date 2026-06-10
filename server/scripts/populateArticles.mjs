@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 
 /**
- * Script para testar os scrapers e popular a base de dados com artigos reais
+ * Script para testar os scrapers melhorados e popular a base de dados com artigos reais
  * Uso: node server/scripts/populateArticles.mjs
  */
+
+import { load } from "cheerio";
 
 // Parse RSS feed using regex
 function parseRSSFeed(xmlText) {
@@ -79,28 +81,38 @@ async function testDoutorFinancas() {
     }
 
     const html = await response.text();
+    const $ = load(html);
     const articles = [];
-
-    // Extract article links using regex patterns
-    const articlePattern = /href="([^"]*\/artigo\/[^"]*)"/g;
     const urls = new Set();
 
-    let match;
-    while ((match = articlePattern.exec(html)) !== null) {
-      const href = match[1];
-      if (href && !urls.has(href)) {
-        urls.add(href);
-        const fullUrl = href.startsWith("http") ? href : "https://www.doutorfinancas.pt" + href;
+    // Try multiple selectors
+    const selectors = [
+      'a[href*="/artigo/"]',
+      'article a',
+      '.article-link',
+      '[class*="article"] a',
+      '[class*="post"] a',
+    ];
 
-        articles.push({
-          title: href.split("/").pop()?.replace(/-/g, " ") || "Artigo",
-          excerpt: "",
-          url: fullUrl,
-          source: "Doutor Finanças",
-          author: "Gonçalo Nascimento Rodrigues",
-          publishedAt: new Date(),
-        });
-      }
+    for (const selector of selectors) {
+      $(selector).each((_, el) => {
+        const href = $(el).attr("href");
+        const title = $(el).find("h2, h3, .title, [class*='title']").text() || $(el).text();
+
+        if (href && title && !urls.has(href)) {
+          urls.add(href);
+          const fullUrl = href.startsWith("http") ? href : "https://www.doutorfinancas.pt" + href;
+
+          articles.push({
+            title: title.trim().substring(0, 200),
+            excerpt: "",
+            url: fullUrl,
+            source: "Doutor Finanças",
+            author: "Gonçalo Nascimento Rodrigues",
+            publishedAt: new Date(),
+          });
+        }
+      });
     }
 
     console.log(`✅ Fetched ${articles.length} articles from Doutor Finanças`);
@@ -125,20 +137,20 @@ async function testMassimoForte() {
     }
 
     const html = await response.text();
+    const $ = load(html);
     const articles = [];
-
-    const linkPattern = /href="([^"]*goncalo-nascimento-rodrigues[^"]*)"/g;
     const urls = new Set();
 
-    let match;
-    while ((match = linkPattern.exec(html)) !== null) {
-      const href = match[1];
+    $('a[href*="goncalo-nascimento-rodrigues"]').each((_, el) => {
+      const href = $(el).attr("href");
+      const title = $(el).text() || $(el).find("h2, h3, .title").text();
+
       if (href && !urls.has(href)) {
         urls.add(href);
         const fullUrl = href.startsWith("http") ? href : "https://massimoforte.com" + href;
 
         articles.push({
-          title: fullUrl.split("/").filter(p => p && p !== "blog").pop()?.replace(/-/g, " ") || "Artigo",
+          title: title.trim().substring(0, 200) || fullUrl.split("/").pop()?.replace(/-/g, " ") || "Artigo",
           excerpt: "",
           url: fullUrl,
           source: "Outros",
@@ -146,7 +158,7 @@ async function testMassimoForte() {
           publishedAt: new Date(),
         });
       }
-    }
+    });
 
     console.log(`✅ Fetched ${articles.length} articles from Massimo Forte`);
     articles.forEach((a, i) => console.log(`   ${i + 1}. ${a.title}`));
@@ -170,24 +182,42 @@ async function testImoVirtual() {
     }
 
     const html = await response.text();
+    const $ = load(html);
     const articles = [];
+    const urls = new Set();
 
-    const knownArticles = [
-      {
-        title: "Afina: vivemos em bolha imobiliária?",
-        url: "https://www.imovirtual.com/noticias/destaques/afina-vivemos-em-bolha-imobiliaria/",
-      },
-    ];
+    $('a[href*="goncalo"], a[href*="gonçalo"]').each((_, el) => {
+      const href = $(el).attr("href");
+      const title = $(el).text() || $(el).find("h2, h3, .title").text();
 
-    if (html.toLowerCase().includes("goncalo") || html.toLowerCase().includes("gonçalo")) {
-      articles.push({
-        title: knownArticles[0].title,
-        excerpt: "",
-        url: knownArticles[0].url,
-        source: "Outros",
-        author: "Gonçalo Nascimento Rodrigues",
-        publishedAt: new Date(),
-      });
+      if (href && title && !urls.has(href)) {
+        urls.add(href);
+        const fullUrl = href.startsWith("http") ? href : "https://www.imovirtual.com" + href;
+
+        articles.push({
+          title: title.trim().substring(0, 200),
+          excerpt: "",
+          url: fullUrl,
+          source: "Outros",
+          author: "Gonçalo Nascimento Rodrigues",
+          publishedAt: new Date(),
+        });
+      }
+    });
+
+    // Also check for known article
+    if (html.toLowerCase().includes("afina") && html.toLowerCase().includes("bolha")) {
+      const knownUrl = "https://www.imovirtual.com/noticias/destaques/afina-vivemos-em-bolha-imobiliaria/";
+      if (!urls.has(knownUrl)) {
+        articles.push({
+          title: "Afina: vivemos em bolha imobiliária?",
+          excerpt: "",
+          url: knownUrl,
+          source: "Outros",
+          author: "Gonçalo Nascimento Rodrigues",
+          publishedAt: new Date(),
+        });
+      }
     }
 
     console.log(`✅ Fetched ${articles.length} articles from imoVirtual`);
@@ -212,20 +242,20 @@ async function testIdealista() {
     }
 
     const html = await response.text();
+    const $ = load(html);
     const articles = [];
-
-    const linkPattern = /href="([^"]*goncalo[^"]*)"/gi;
     const urls = new Set();
 
-    let match;
-    while ((match = linkPattern.exec(html)) !== null) {
-      const href = match[1];
-      if (href && !urls.has(href)) {
+    $('a[href*="goncalo"], a[href*="gonçalo"]').each((_, el) => {
+      const href = $(el).attr("href");
+      const title = $(el).text() || $(el).find("h2, h3, .title").text();
+
+      if (href && title && !urls.has(href)) {
         urls.add(href);
         const fullUrl = href.startsWith("http") ? href : "https://www.idealista.pt" + href;
 
         articles.push({
-          title: fullUrl.split("/").pop()?.replace(/-/g, " ") || "Artigo",
+          title: title.trim().substring(0, 200),
           excerpt: "",
           url: fullUrl,
           source: "Outros",
@@ -233,7 +263,7 @@ async function testIdealista() {
           publishedAt: new Date(),
         });
       }
-    }
+    });
 
     console.log(`✅ Fetched ${articles.length} articles from Idealista`);
     articles.forEach((a, i) => console.log(`   ${i + 1}. ${a.title}`));
@@ -246,7 +276,7 @@ async function testIdealista() {
 
 // Run all tests
 async function main() {
-  console.log("🚀 Iniciando testes dos scrapers...\n");
+  console.log("🚀 Iniciando testes dos scrapers melhorados...\n");
 
   const results = await Promise.all([
     testOutOfTheBox(),
@@ -262,7 +292,8 @@ async function main() {
   if (total === 0) {
     console.log("\n⚠️  Nenhum artigo foi encontrado. Verifique os URLs e a conectividade.");
   } else {
-    console.log("\n✅ Scrapers funcionando! Agora execute: pnpm db:push para sincronizar com a base de dados.");
+    console.log("\n✅ Scrapers funcionando! Execute o comando abaixo para sincronizar com a base de dados:");
+    console.log("   node server/scripts/syncAllArticles.mjs");
   }
 }
 

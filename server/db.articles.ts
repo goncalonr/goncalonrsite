@@ -1,6 +1,7 @@
 import { getDb } from "./db";
 import { articles } from "../drizzle/schema";
 import { eq, isNull, not } from "drizzle-orm";
+import { load } from "cheerio";
 
 /**
  * Parse XML RSS feed using regex (Node.js compatible)
@@ -94,6 +95,7 @@ export async function fetchDoutorFinancasArticles(): Promise<
     }
 
     const html = await response.text();
+    const $ = load(html);
     const articles: Array<{
       title: string;
       excerpt: string;
@@ -103,22 +105,24 @@ export async function fetchDoutorFinancasArticles(): Promise<
       publishedAt: Date;
     }> = [];
 
-    // Extract article links using regex patterns
-    // Pattern 1: href="/artigo/..." with title in nearby text
-    const articlePattern = /href="([^"]*\/artigo\/[^"]*)"/g;
-    const titlePattern = /<h[2-4][^>]*>([^<]+)<\/h[2-4]>/g;
-
-    let match;
+    // Look for article links specifically in the author page
+    // Filter out navigation links and focus on article URLs
     const urls = new Set<string>();
 
-    while ((match = articlePattern.exec(html)) !== null) {
-      const href = match[1];
-      if (href && !urls.has(href)) {
+    $('a[href*="/artigo/"]').each((_, el) => {
+      const href = $(el).attr("href");
+      const text = $(el).text()?.trim() || "";
+      
+      // Filter out navigation links - they typically have short text or common words
+      const isShortText = text.length < 15;
+      const isNavLink = ["home", "sobre", "contacto", "login", "ver", "mais", "voltar", "menu", "artigos", "compra", "crédito", "investimentos", "seguros", "família", "emprego", "impostos"].some(kw => text.toLowerCase().includes(kw));
+      
+      if (href && !isShortText && !isNavLink && !urls.has(href)) {
         urls.add(href);
         const fullUrl = href.startsWith("http") ? href : "https://www.doutorfinancas.pt" + href;
 
         articles.push({
-          title: href.split("/").pop()?.replace(/-/g, " ") || "Artigo",
+          title: text.substring(0, 200),
           excerpt: "",
           url: fullUrl,
           source: "Doutor Finanças",
@@ -126,7 +130,7 @@ export async function fetchDoutorFinancasArticles(): Promise<
           publishedAt: new Date(),
         });
       }
-    }
+    });
 
     console.log(`[Doutor Finanças] Fetched ${articles.length} articles`);
     return articles;
@@ -152,6 +156,7 @@ export async function fetchMassimoForteArticles(): Promise<
     }
 
     const html = await response.text();
+    const $ = load(html);
     const articles: Array<{
       title: string;
       excerpt: string;
@@ -161,24 +166,19 @@ export async function fetchMassimoForteArticles(): Promise<
       publishedAt: Date;
     }> = [];
 
-    // Extract links containing "goncalo-nascimento-rodrigues"
-    const linkPattern = /href="([^"]*goncalo-nascimento-rodrigues[^"]*)"/g;
-    const titlePattern = />([^<]*goncalo[^<]*)<\//gi;
-
-    let match;
+    // Look for links containing "goncalo-nascimento-rodrigues"
     const urls = new Set<string>();
 
-    while ((match = linkPattern.exec(html)) !== null) {
-      const href = match[1];
+    $('a[href*="goncalo-nascimento-rodrigues"]').each((_, el) => {
+      const href = $(el).attr("href");
+      const title = $(el).text() || $(el).find("h2, h3, .title").text();
+
       if (href && !urls.has(href)) {
         urls.add(href);
         const fullUrl = href.startsWith("http") ? href : "https://massimoforte.com" + href;
 
-        // Extract title from URL slug
-        const titleFromUrl = fullUrl.split("/").filter(p => p && p !== "blog" && p !== "como-medir-a-procura-goncalo-nascimento-rodrigues").pop()?.replace(/-/g, " ") || "Artigo";
-
         articles.push({
-          title: titleFromUrl,
+          title: title.trim().substring(0, 200) || fullUrl.split("/").pop()?.replace(/-/g, " ") || "Artigo",
           excerpt: "",
           url: fullUrl,
           source: "Outros",
@@ -186,7 +186,7 @@ export async function fetchMassimoForteArticles(): Promise<
           publishedAt: new Date(),
         });
       }
-    }
+    });
 
     console.log(`[Massimo Forte] Fetched ${articles.length} articles`);
     return articles;
@@ -212,6 +212,7 @@ export async function fetchImoVirtualArticles(): Promise<
     }
 
     const html = await response.text();
+    const $ = load(html);
     const articles: Array<{
       title: string;
       excerpt: string;
@@ -221,24 +222,41 @@ export async function fetchImoVirtualArticles(): Promise<
       publishedAt: Date;
     }> = [];
 
-    // Look for known article about Gonçalo
-    const knownArticles = [
-      {
-        title: "Afina: vivemos em bolha imobiliária?",
-        url: "https://www.imovirtual.com/noticias/destaques/afina-vivemos-em-bolha-imobiliaria/",
-      },
-    ];
+    // Look for articles mentioning Gonçalo
+    const urls = new Set<string>();
 
-    // Check if page contains reference to Gonçalo
-    if (html.toLowerCase().includes("goncalo") || html.toLowerCase().includes("gonçalo")) {
-      articles.push({
-        title: knownArticles[0].title,
-        excerpt: "",
-        url: knownArticles[0].url,
-        source: "Outros",
-        author: "Gonçalo Nascimento Rodrigues",
-        publishedAt: new Date(),
-      });
+    $('a[href*="goncalo"], a[href*="gonçalo"]').each((_, el) => {
+      const href = $(el).attr("href");
+      const title = $(el).text() || $(el).find("h2, h3, .title").text();
+
+      if (href && title && !urls.has(href)) {
+        urls.add(href);
+        const fullUrl = href.startsWith("http") ? href : "https://www.imovirtual.com" + href;
+
+        articles.push({
+          title: title.trim().substring(0, 200),
+          excerpt: "",
+          url: fullUrl,
+          source: "Outros",
+          author: "Gonçalo Nascimento Rodrigues",
+          publishedAt: new Date(),
+        });
+      }
+    });
+
+    // Also check for known article
+    if (html.toLowerCase().includes("afina") && html.toLowerCase().includes("bolha")) {
+      const knownUrl = "https://www.imovirtual.com/noticias/destaques/afina-vivemos-em-bolha-imobiliaria/";
+      if (!urls.has(knownUrl)) {
+        articles.push({
+          title: "Afina: vivemos em bolha imobiliária?",
+          excerpt: "",
+          url: knownUrl,
+          source: "Outros",
+          author: "Gonçalo Nascimento Rodrigues",
+          publishedAt: new Date(),
+        });
+      }
     }
 
     console.log(`[imoVirtual] Fetched ${articles.length} articles`);
@@ -265,6 +283,7 @@ export async function fetchIdealstaArticles(): Promise<
     }
 
     const html = await response.text();
+    const $ = load(html);
     const articles: Array<{
       title: string;
       excerpt: string;
@@ -274,19 +293,19 @@ export async function fetchIdealstaArticles(): Promise<
       publishedAt: Date;
     }> = [];
 
-    // Extract links containing "goncalo"
-    const linkPattern = /href="([^"]*goncalo[^"]*)"/gi;
+    // Look for links containing "goncalo"
     const urls = new Set<string>();
 
-    let match;
-    while ((match = linkPattern.exec(html)) !== null) {
-      const href = match[1];
-      if (href && !urls.has(href)) {
+    $('a[href*="goncalo"], a[href*="gonçalo"]').each((_, el) => {
+      const href = $(el).attr("href");
+      const title = $(el).text() || $(el).find("h2, h3, .title").text();
+
+      if (href && title && !urls.has(href)) {
         urls.add(href);
         const fullUrl = href.startsWith("http") ? href : "https://www.idealista.pt" + href;
 
         articles.push({
-          title: fullUrl.split("/").pop()?.replace(/-/g, " ") || "Artigo",
+          title: title.trim().substring(0, 200),
           excerpt: "",
           url: fullUrl,
           source: "Outros",
@@ -294,7 +313,7 @@ export async function fetchIdealstaArticles(): Promise<
           publishedAt: new Date(),
         });
       }
-    }
+    });
 
     console.log(`[Idealista] Fetched ${articles.length} articles`);
     return articles;

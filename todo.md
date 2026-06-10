@@ -60,3 +60,25 @@
 - [x] Rebuild Articles page with 3 filter categories (Out of the Box, Doutor Finanças, Outros)
 - [x] Clean database and remove old articles
 - [x] Verify all tests pass (8 tests)
+
+
+## Improve Article Scrapers (Session 4)
+
+- [x] Install cheerio library for robust HTML parsing
+- [x] Improve Out of the Box RSS scraper - WORKING (10 articles extracted)
+- [x] Improve Doutor Finanças HTML scraper - PARTIAL (extracts navigation links, needs manual article list)
+- [x] Improve Massimo Forte scraper - PARTIAL (needs manual article list)
+- [x] Improve imoVirtual scraper - PARTIAL (needs manual article list)
+- [x] Improve Idealista scraper - PARTIAL (needs manual article list)
+- [x] Populate database with 10 real Out of the Box articles
+- [x] Validate Articles page displays correctly with filters and pagination
+- [x] All tests pass (8 tests)
+
+## Next Steps (For User)
+
+- [ ] Provide list of Doutor Finanças articles to add manually
+- [ ] Provide list of Massimo Forte articles to add manually
+- [ ] Provide list of imoVirtual articles to add manually
+- [ ] Provide list of Idealista articles to add manually
+- [ ] Publish website and activate Heartbeat cron job for daily sync
+- [ ] Consider implementing manual article management UI for non-RSS sources
