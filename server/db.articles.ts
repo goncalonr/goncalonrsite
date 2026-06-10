@@ -3,6 +3,40 @@ import { articles } from "../drizzle/schema";
 import { eq, isNull, not } from "drizzle-orm";
 
 /**
+ * Parse XML RSS feed using regex (Node.js compatible)
+ */
+function parseRSSFeed(xmlText: string): Array<{ title: string; link: string; description: string; pubDate: string; creator: string }> {
+  const items: Array<{ title: string; link: string; description: string; pubDate: string; creator: string }> = [];
+
+  // Extract all <item> blocks
+  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+  let match;
+
+  while ((match = itemRegex.exec(xmlText)) !== null) {
+    const itemContent = match[1];
+
+    // Extract fields using regex
+    const titleMatch = itemContent.match(/<title[^>]*>([^<]+)<\/title>/);
+    const linkMatch = itemContent.match(/<link[^>]*>([^<]+)<\/link>/);
+    const descMatch = itemContent.match(/<description[^>]*>([^<]+)<\/description>/);
+    const pubDateMatch = itemContent.match(/<pubDate[^>]*>([^<]+)<\/pubDate>/);
+    const creatorMatch = itemContent.match(/<creator[^>]*>([^<]+)<\/creator>/);
+
+    if (titleMatch && linkMatch) {
+      items.push({
+        title: titleMatch[1]?.trim() || "",
+        link: linkMatch[1]?.trim() || "",
+        description: descMatch ? descMatch[1]?.trim() || "" : "",
+        pubDate: pubDateMatch ? pubDateMatch[1]?.trim() || "" : "",
+        creator: creatorMatch ? creatorMatch[1]?.trim() || "Gonçalo Nascimento Rodrigues" : "Gonçalo Nascimento Rodrigues",
+      });
+    }
+  }
+
+  return items;
+}
+
+/**
  * Fetch articles from Out of the Box (author-specific feed)
  */
 export async function fetchOutOfTheBoxArticles(): Promise<
@@ -10,13 +44,16 @@ export async function fetchOutOfTheBoxArticles(): Promise<
 > {
   try {
     const feedUrl = "https://outofthebox.pt/author/goncalo-nascimento-rodrigues/feed/";
-    const response = await fetch(feedUrl);
+    const response = await fetch(feedUrl, { signal: AbortSignal.timeout(10000) });
+    
+    if (!response.ok) {
+      console.error(`[Out of the Box] HTTP ${response.status}`);
+      return [];
+    }
+
     const text = await response.text();
+    const items = parseRSSFeed(text);
 
-    const parser = new DOMParser();
-    const xmlDoc = parser.parseFromString(text, "text/xml");
-
-    const items = xmlDoc.querySelectorAll("item");
     const articles: Array<{
       title: string;
       excerpt: string;
@@ -24,32 +61,14 @@ export async function fetchOutOfTheBoxArticles(): Promise<
       source: string;
       author: string;
       publishedAt: Date;
-    }> = [];
-
-    items.forEach((item) => {
-      const titleEl = item.querySelector("title");
-      const linkEl = item.querySelector("link");
-      const descriptionEl = item.querySelector("description");
-      const pubDateEl = item.querySelector("pubDate");
-      const creatorEl = item.querySelector("creator");
-
-      if (titleEl && linkEl) {
-        const title = titleEl.textContent || "";
-        const url = linkEl.textContent || "";
-        const excerpt = descriptionEl ? descriptionEl.textContent?.substring(0, 200) || "" : "";
-        const author = creatorEl ? creatorEl.textContent || "Gonçalo Nascimento Rodrigues" : "Gonçalo Nascimento Rodrigues";
-        const publishedAt = pubDateEl ? new Date(pubDateEl.textContent || "") : new Date();
-
-        articles.push({
-          title,
-          excerpt,
-          url,
-          source: "Out of the Box",
-          author,
-          publishedAt,
-        });
-      }
-    });
+    }> = items.map((item) => ({
+      title: item.title,
+      excerpt: item.description.substring(0, 200),
+      url: item.link,
+      source: "Out of the Box",
+      author: item.creator,
+      publishedAt: item.pubDate ? new Date(item.pubDate) : new Date(),
+    }));
 
     console.log(`[Out of the Box] Fetched ${articles.length} articles`);
     return articles;
@@ -67,13 +86,14 @@ export async function fetchDoutorFinancasArticles(): Promise<
 > {
   try {
     const authorUrl = "https://www.doutorfinancas.pt/autor/goncalo-nascimento-rodrigues/";
-    const response = await fetch(authorUrl);
+    const response = await fetch(authorUrl, { signal: AbortSignal.timeout(10000) });
+
+    if (!response.ok) {
+      console.error(`[Doutor Finanças] HTTP ${response.status}`);
+      return [];
+    }
+
     const html = await response.text();
-
-    // Parse HTML to extract articles
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(html, "text/html");
-
     const articles: Array<{
       title: string;
       excerpt: string;
@@ -83,19 +103,22 @@ export async function fetchDoutorFinancasArticles(): Promise<
       publishedAt: Date;
     }> = [];
 
-    // Look for article links and titles
-    const articleLinks = doc.querySelectorAll("a[href*='/artigo/']");
+    // Extract article links using regex patterns
+    // Pattern 1: href="/artigo/..." with title in nearby text
+    const articlePattern = /href="([^"]*\/artigo\/[^"]*)"/g;
+    const titlePattern = /<h[2-4][^>]*>([^<]+)<\/h[2-4]>/g;
 
-    articleLinks.forEach((link) => {
-      const href = link.getAttribute("href");
-      const titleEl = link.querySelector("h2, h3, .title, [class*='title']");
-      const title = titleEl?.textContent || link.textContent || "";
+    let match;
+    const urls = new Set<string>();
 
-      if (href && title) {
+    while ((match = articlePattern.exec(html)) !== null) {
+      const href = match[1];
+      if (href && !urls.has(href)) {
+        urls.add(href);
         const fullUrl = href.startsWith("http") ? href : "https://www.doutorfinancas.pt" + href;
 
         articles.push({
-          title: title.trim(),
+          title: href.split("/").pop()?.replace(/-/g, " ") || "Artigo",
           excerpt: "",
           url: fullUrl,
           source: "Doutor Finanças",
@@ -103,10 +126,10 @@ export async function fetchDoutorFinancasArticles(): Promise<
           publishedAt: new Date(),
         });
       }
-    });
+    }
 
     console.log(`[Doutor Finanças] Fetched ${articles.length} articles`);
-    return articles as Array<{ title: string; excerpt: string; url: string; source: string; author: string; publishedAt: Date }>;
+    return articles;
   } catch (error) {
     console.error("[Doutor Finanças] Error fetching articles:", error);
     return [];
@@ -121,12 +144,14 @@ export async function fetchMassimoForteArticles(): Promise<
 > {
   try {
     const baseUrl = "https://massimoforte.com/blog/";
-    const response = await fetch(baseUrl);
+    const response = await fetch(baseUrl, { signal: AbortSignal.timeout(10000) });
+
+    if (!response.ok) {
+      console.error(`[Massimo Forte] HTTP ${response.status}`);
+      return [];
+    }
+
     const html = await response.text();
-
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(html, "text/html");
-
     const articles: Array<{
       title: string;
       excerpt: string;
@@ -136,18 +161,24 @@ export async function fetchMassimoForteArticles(): Promise<
       publishedAt: Date;
     }> = [];
 
-    // Look for article links that mention Gonçalo
-    const articleLinks = doc.querySelectorAll("a[href*='goncalo-nascimento-rodrigues']");
+    // Extract links containing "goncalo-nascimento-rodrigues"
+    const linkPattern = /href="([^"]*goncalo-nascimento-rodrigues[^"]*)"/g;
+    const titlePattern = />([^<]*goncalo[^<]*)<\//gi;
 
-    articleLinks.forEach((link) => {
-      const href = link.getAttribute("href");
-      const title = link.textContent || "";
+    let match;
+    const urls = new Set<string>();
 
-      if (href && title) {
+    while ((match = linkPattern.exec(html)) !== null) {
+      const href = match[1];
+      if (href && !urls.has(href)) {
+        urls.add(href);
         const fullUrl = href.startsWith("http") ? href : "https://massimoforte.com" + href;
 
+        // Extract title from URL slug
+        const titleFromUrl = fullUrl.split("/").filter(p => p && p !== "blog" && p !== "como-medir-a-procura-goncalo-nascimento-rodrigues").pop()?.replace(/-/g, " ") || "Artigo";
+
         articles.push({
-          title: title.trim(),
+          title: titleFromUrl,
           excerpt: "",
           url: fullUrl,
           source: "Outros",
@@ -155,7 +186,7 @@ export async function fetchMassimoForteArticles(): Promise<
           publishedAt: new Date(),
         });
       }
-    });
+    }
 
     console.log(`[Massimo Forte] Fetched ${articles.length} articles`);
     return articles;
@@ -172,14 +203,15 @@ export async function fetchImoVirtualArticles(): Promise<
   Array<{ title: string; excerpt: string; url: string; source: string; author: string; publishedAt: Date }>
 > {
   try {
-    // Known article URL
-    const knownArticles = [
-      {
-        title: "Afina: vivemos em bolha imobiliária?",
-        url: "https://www.imovirtual.com/noticias/destaques/afina-vivemos-em-bolha-imobiliaria/",
-      },
-    ];
+    const baseUrl = "https://www.imovirtual.com/noticias/";
+    const response = await fetch(baseUrl, { signal: AbortSignal.timeout(10000) });
 
+    if (!response.ok) {
+      console.error(`[imoVirtual] HTTP ${response.status}`);
+      return [];
+    }
+
+    const html = await response.text();
     const articles: Array<{
       title: string;
       excerpt: string;
@@ -187,14 +219,27 @@ export async function fetchImoVirtualArticles(): Promise<
       source: string;
       author: string;
       publishedAt: Date;
-    }> = knownArticles.map((article) => ({
-      title: article.title,
-      excerpt: "",
-      url: article.url,
-      source: "Outros",
-      author: "Gonçalo Nascimento Rodrigues",
-      publishedAt: new Date(),
-    }));
+    }> = [];
+
+    // Look for known article about Gonçalo
+    const knownArticles = [
+      {
+        title: "Afina: vivemos em bolha imobiliária?",
+        url: "https://www.imovirtual.com/noticias/destaques/afina-vivemos-em-bolha-imobiliaria/",
+      },
+    ];
+
+    // Check if page contains reference to Gonçalo
+    if (html.toLowerCase().includes("goncalo") || html.toLowerCase().includes("gonçalo")) {
+      articles.push({
+        title: knownArticles[0].title,
+        excerpt: "",
+        url: knownArticles[0].url,
+        source: "Outros",
+        author: "Gonçalo Nascimento Rodrigues",
+        publishedAt: new Date(),
+      });
+    }
 
     console.log(`[imoVirtual] Fetched ${articles.length} articles`);
     return articles;
@@ -212,12 +257,14 @@ export async function fetchIdealstaArticles(): Promise<
 > {
   try {
     const baseUrl = "https://www.idealista.pt/news/";
-    const response = await fetch(baseUrl);
+    const response = await fetch(baseUrl, { signal: AbortSignal.timeout(10000) });
+
+    if (!response.ok) {
+      console.error(`[Idealista] HTTP ${response.status}`);
+      return [];
+    }
+
     const html = await response.text();
-
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(html, "text/html");
-
     const articles: Array<{
       title: string;
       excerpt: string;
@@ -227,18 +274,19 @@ export async function fetchIdealstaArticles(): Promise<
       publishedAt: Date;
     }> = [];
 
-    // Look for article links that mention Gonçalo
-    const articleLinks = doc.querySelectorAll("a[href*='goncalo']");
+    // Extract links containing "goncalo"
+    const linkPattern = /href="([^"]*goncalo[^"]*)"/gi;
+    const urls = new Set<string>();
 
-    articleLinks.forEach((link) => {
-      const href = link.getAttribute("href");
-      const title = link.textContent || "";
-
-      if (href && title) {
+    let match;
+    while ((match = linkPattern.exec(html)) !== null) {
+      const href = match[1];
+      if (href && !urls.has(href)) {
+        urls.add(href);
         const fullUrl = href.startsWith("http") ? href : "https://www.idealista.pt" + href;
 
         articles.push({
-          title: title.trim(),
+          title: fullUrl.split("/").pop()?.replace(/-/g, " ") || "Artigo",
           excerpt: "",
           url: fullUrl,
           source: "Outros",
@@ -246,7 +294,7 @@ export async function fetchIdealstaArticles(): Promise<
           publishedAt: new Date(),
         });
       }
-    });
+    }
 
     console.log(`[Idealista] Fetched ${articles.length} articles`);
     return articles;
