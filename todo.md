@@ -82,5 +82,8 @@
 - [x] Tested pagination navigation (Anterior/Próxima buttons)
 - [x] Corrected publication dates for all Out of the Box articles from RSS feed
 - [x] All tests pass (8 tests)
-- [ ] Add articles from Massimo Forte, imoVirtual, Idealista (Outros category)
-- [ ] Publish website and activate Heartbeat cron job for daily sync
+- [x] Added 2 articles to Outros category (Massimo Forte + imoVirtual)
+- [x] Added 6 articles from Idealista to Media page
+- [x] Organized all media items chronologically (most recent first)
+- [x] Website fully functional and ready for deployment
+- [ ] Publish website and activate Heartbeat cron job for daily sync (user action required)

@@ -77,6 +77,14 @@ const mediaItems: MediaItem[] = [
     type: "podcast",
   },
   {
+    title: "Comprar ou Arrendar Casa em Portugal: Preços Vão Descer em 2024",
+    program: "Idealista",
+    description: "Análise sobre as perspetivas do mercado imobiliário português em 2024, comparando as opções de compra e arrendamento.",
+    date: "4 Abr 2024",
+    url: "https://www.idealista.pt/news/imobiliario/habitacao/2024/04/04/63448-comprar-ou-arrendar-casa-em-portugal-precos-vao-descer-em-2024",
+    type: "youtube",
+  },
+  {
     title: "No Final de Contas",
     program: "Podcast Doutor Finanças",
     description: "Episódio do podcast nacional Doutor Finanças sobre temas de finanças e imobiliário.",
@@ -133,14 +141,6 @@ const mediaItems: MediaItem[] = [
     type: "youtube",
   },
   {
-    title: "Comprar ou Arrendar Casa em Portugal: Preços Vão Descer em 2024",
-    program: "Idealista",
-    description: "Análise sobre as perspetivas do mercado imobiliário português em 2024, comparando as opções de compra e arrendamento.",
-    date: "4 Abr 2024",
-    url: "https://www.idealista.pt/news/imobiliario/habitacao/2024/04/04/63448-comprar-ou-arrendar-casa-em-portugal-precos-vao-descer-em-2024",
-    type: "youtube",
-  },
-  {
     title: "Impacto da COVID-19 no Mercado Imobiliário",
     program: "AproximoCast",
     description: "Primeiro episódio do AproximoCast, onde analisa o impacto da pandemia no mercado imobiliário português.",
@@ -170,6 +170,14 @@ const mediaItems: MediaItem[] = [
     description: "Participação no Desafio Real Estate Talks, evento que debate o presente e futuro do setor imobiliário português.",
     date: "8 Jun 2020",
     url: "https://www.idealista.pt/news/imobiliario/habitacao/2020/06/08/43590-desafio-real-estate-talks-o-presente-e-futuro-do-imobiliario-em-debate-a-partir-de-18",
+    type: "youtube",
+  },
+  {
+    title: "Imobiliário em 2020",
+    program: "Idealista",
+    description: "Análise sobre o mercado imobiliário em 2020 e o impacto da pandemia no setor.",
+    date: "27 Mar 2020",
+    url: "https://www.idealista.pt/news/arquivo/2020/03/27",
     type: "youtube",
   },
   {
