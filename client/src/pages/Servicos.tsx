@@ -210,6 +210,26 @@ export default function Servicos() {
                     </li>
                   ))}
                 </ul>
+                <Link href={`/trabalhos-realizados#${s.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                  <button
+                    className="mt-6 flex items-center gap-2 px-4 py-2 rounded-lg font-body text-sm font-semibold transition-all duration-200"
+                    style={{
+                      background: "oklch(0.72 0.12 75)",
+                      color: "white",
+                      border: "none",
+                    }}
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLButtonElement).style.background =
+                        "oklch(0.65 0.12 75)";
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLButtonElement).style.background =
+                        "oklch(0.72 0.12 75)";
+                    }}
+                  >
+                    Trabalhos Realizados <ArrowRight size={14} />
+                  </button>
+                </Link>
               </div>
             ))}
           </div>
