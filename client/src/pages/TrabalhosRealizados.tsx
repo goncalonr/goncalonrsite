@@ -89,7 +89,89 @@ const serviceCategories = [
   },
 ];
 
-const works: Work[] = [];
+const works: Work[] = [
+  // Consultoria em Investimento Imobiliário
+  {
+    title: "Montagem de Dossier de Investimento",
+    description: "Resort de 4 estrelas no Algarve, com vista à angariação de parceiros investidores interessados na reabilitação total do empreendimento. Trabalho envolveu análise do mercado hoteleiro e imobiliário local e avaliação da parceria.",
+    category: "consultoria",
+    client: "Promotor Imobiliário",
+  },
+  {
+    title: "Estudo de Rentabilização de Carteira",
+    description: "Património imobiliário residencial arrendado, em Lisboa, para Cliente particular nacional. Objetivo: aumentar rentabilidade da carteira.",
+    category: "consultoria",
+    client: "Cliente Particular",
+  },
+  {
+    title: "Procurement de Edifício de Escritórios",
+    description: "Para cliente institucional. Trabalho envolveu a pesquisa de espaço adequado, após briefing inicial com o cliente, visitas a imóveis, escolha final do imóvel adequado, condução do processo negocial e fecho.",
+    category: "consultoria",
+    client: "Cliente Institucional",
+  },
+  {
+    title: "Plano Estratégico de Portfolio Imobiliário",
+    description: "Em Lisboa para cliente nacional. Trabalho envolveu profundo estudo de mercado, definição de potenciais produtos para cada imóvel, análise da viabilidade dos investimentos e orientações estratégicas.",
+    category: "consultoria",
+    client: "Cliente Nacional",
+  },
+  {
+    title: "Reposicionamento de Carteira Imobiliária",
+    description: "Em Lisboa e reestruturação dos financiamentos, para Promotor imobiliário nacional, no valor de 2,5 Milhões EUR.",
+    category: "consultoria",
+    client: "Promotor Imobiliário",
+  },
+  {
+    title: "Estratégia de Investimento em Activos Buy-to-Let",
+    description: "Para investidor particular de definição de estratégia de investimento em activos buy-to-let na Linha de Sintra.",
+    category: "consultoria",
+    client: "Investidor Particular",
+  },
+  // Análise & Estudos de Mercado
+  {
+    title: "Estudo de Mercado e Definição de Produto",
+    description: "Desenvolvimento imobiliário residencial em Ponta Delgada, Açores, para Promotor Imobiliário nacional.",
+    category: "analise",
+    client: "Promotor Imobiliário",
+  },
+  {
+    title: "Estudo Comercial e de Rentabilização",
+    description: "Diversos imóveis em Lisboa, para Cliente nacional. Trabalho envolveu análise de mercado e proposta de produto imobiliário.",
+    category: "analise",
+    client: "Cliente Nacional",
+  },
+  {
+    title: "Compilação e Análise de Informação de Mercado",
+    description: "Do mercado imobiliário nacional para Private Equity internacional.",
+    category: "analise",
+    client: "Private Equity Internacional",
+  },
+  {
+    title: "Estudos de Rentabilização de Imóveis",
+    description: "Provenientes de crédito mal-parado para Instituição Bancária nacional.",
+    category: "analise",
+    client: "Instituição Bancária",
+  },
+  {
+    title: "Estudo sobre o Mercado de Escritórios de Lisboa",
+    description: "Análise detalhada do mercado de escritórios de Lisboa para a empresa B. Prime.",
+    category: "analise",
+    client: "B. Prime",
+  },
+  // Avaliação Imobiliária
+  {
+    title: "Avaliação de Empresa",
+    description: "Avaliação de empresa detentora de unidade de saúde e alojamento sénior na Grande Lisboa.",
+    category: "avaliacao",
+    client: "Cliente Institucional",
+  },
+  {
+    title: "Avaliação de Carteiras de Fundos de Investimento Imobiliário",
+    description: "Avaliação e propostas de refinanciamento das carteiras de 4 Fundos de Investimento Imobiliário Fechados, num montante global de 117 Milhões EUR, para uma Sociedade Gestora de Fundos Imobiliários nacional.",
+    category: "avaliacao",
+    client: "Sociedade Gestora de Fundos Imobiliários",
+  },
+];
 
 export default function TrabalhosRealizados() {
   const [selectedCategory, setSelectedCategory] = useState<ServiceCategory>("consultoria");
