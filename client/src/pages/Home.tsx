@@ -11,7 +11,7 @@ import { useEffect, useRef } from "react";
 const HERO_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663743757445/JUfqqZk7FjJcmvmEM29gGD/hero-bg-7XiqAvgKdLrMDZtKeF4erg.webp";
 const ABOUT_BG =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310519663743757445/JUfqqZk7FjJcmvmEM29gGD/about-bg-ULsFBGBh7VBmXedZ25QEBD.webp";
+  "/manus-storage/about-real-estate_55f0a8f1.jpg";
 const SERVICES_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663743757445/JUfqqZk7FjJcmvmEM29gGD/services-bg-JH9ukKKKMYdmTUM5vidAzb.webp";
 const PODCAST_BG =
