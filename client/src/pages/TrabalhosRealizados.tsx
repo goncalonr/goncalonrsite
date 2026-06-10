@@ -89,133 +89,19 @@ const serviceCategories = [
   },
 ];
 
-const works: Work[] = [
-  // Consultoria em Investimento Imobiliário
-  {
-    title: "Análise de Viabilidade - Projeto Residencial Premium",
-    description: "Análise de viabilidade económica e financeira para projeto residencial de luxo em Lisboa.",
-    category: "consultoria",
-    year: "2024",
-    client: "Promotor Privado",
-  },
-  {
-    title: "Due Diligence Imobiliária - Fundo de Investimento",
-    description: "Due diligence técnica e financeira para aquisição de carteira de imóveis comerciais.",
-    category: "consultoria",
-    year: "2023",
-    client: "Fundo de Investimento Europeu",
-  },
-  {
-    title: "Estruturação de Operação M&A",
-    description: "Assessoria na estruturação financeira de operação de fusão e aquisição no setor imobiliário.",
-    category: "consultoria",
-    year: "2023",
-  },
-
-  // Avaliação Imobiliária
-  {
-    title: "Avaliação para Fundo de Investimento Imobiliário",
-    description: "Avaliação de carteira de ativos imobiliários para fundo de investimento credenciado.",
-    category: "avaliacao",
-    year: "2024",
-  },
-  {
-    title: "Avaliação para Processo de M&A",
-    description: "Estudo de valor para operação de compra e venda de ativo imobiliário comercial.",
-    category: "avaliacao",
-    year: "2023",
-  },
-  {
-    title: "Avaliação para Entidade Bancária",
-    description: "Avaliação de imóvel para fins de financiamento e garantia hipotecária.",
-    category: "avaliacao",
-    year: "2022",
-  },
-
-  // Análise & Estudos de Mercado
-  {
-    title: "Estudo de Mercado Residencial - Porto",
-    description: "Análise detalhada do mercado residencial na área metropolitana do Porto com projeções de tendências.",
-    category: "analise",
-    year: "2024",
-  },
-  {
-    title: "Benchmarking Competitivo - Setor Comercial",
-    description: "Análise comparativa de preços e características de ativos comerciais em Lisboa.",
-    category: "analise",
-    year: "2023",
-  },
-  {
-    title: "Relatório de Ciclos de Mercado",
-    description: "Análise dos ciclos económicos e seu impacto no mercado imobiliário português.",
-    category: "analise",
-    year: "2022",
-  },
-
-  // Formação & Docência
-  {
-    title: "Coordenação Pós-Graduação em Investimentos Imobiliários",
-    description: "Coordenação e docência do programa de Pós-Graduação no ISCTE Executive Education.",
-    category: "formacao",
-    year: "2024",
-  },
-  {
-    title: "Masterclass - Finanças Imobiliárias",
-    description: "Masterclass para profissionais do setor sobre estruturação financeira de projetos.",
-    category: "formacao",
-    year: "2023",
-  },
-  {
-    title: "Workshop - Análise de Rentabilidade",
-    description: "Workshop prático sobre análise de rentabilidade e risco em investimentos imobiliários.",
-    category: "formacao",
-    year: "2023",
-  },
-
-  // Promoção Imobiliária
-  {
-    title: "Estruturação Financeira - Projeto de Reabilitação",
-    description: "Assessoria na estruturação financeira de projeto de reabilitação urbana.",
-    category: "promocao",
-    year: "2024",
-  },
-  {
-    title: "Análise de Rentabilidade - Projeto Misto",
-    description: "Análise de risco e rentabilidade para projeto de uso misto residencial e comercial.",
-    category: "promocao",
-    year: "2023",
-  },
-  {
-    title: "Estratégia de Criação de Valor",
-    description: "Desenvolvimento de estratégia de criação de valor para projeto de promoção residencial.",
-    category: "promocao",
-    year: "2022",
-  },
-
-  // Conferências & Media
-  {
-    title: "Orador - Conferência Imobiliária Nacional",
-    description: "Participação como orador em conferência nacional sobre tendências do mercado imobiliário.",
-    category: "conferencias",
-    year: "2024",
-  },
-  {
-    title: "Entrevista - Programa de Televisão SIC",
-    description: "Entrevista em programa de análise económica sobre mercado imobiliário.",
-    category: "conferencias",
-    year: "2024",
-  },
-  {
-    title: "Artigo de Opinião - Out of the Box",
-    description: "Publicação de artigo sobre ciclos do mercado imobiliário e oportunidades de investimento.",
-    category: "conferencias",
-    year: "2024",
-  },
-];
+const works: Work[] = [];
 
 export default function TrabalhosRealizados() {
   const [selectedCategory, setSelectedCategory] = useState<ServiceCategory>("consultoria");
   const listRef = useReveal();
+
+  // Handle hash-based navigation to set the correct category on load
+  useEffect(() => {
+    const hash = window.location.hash.slice(1); // Remove the '#' prefix
+    if (hash && serviceCategories.some((c) => c.id === hash)) {
+      setSelectedCategory(hash as ServiceCategory);
+    }
+  }, []);
 
   const filteredWorks = works.filter((w) => w.category === selectedCategory);
   const categoryInfo = serviceCategories.find((c) => c.id === selectedCategory);
@@ -353,7 +239,7 @@ export default function TrabalhosRealizados() {
                 className="text-center py-12 font-body"
                 style={{ color: "oklch(0.52 0.02 250)" }}
               >
-                Nenhum trabalho disponível nesta categoria.
+                Em breve: trabalhos realizados nesta categoria.
               </p>
             )}
           </div>

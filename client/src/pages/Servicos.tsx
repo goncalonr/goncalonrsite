@@ -37,6 +37,7 @@ function useReveal() {
 
 const services = [
   {
+    id: "consultoria",
     icon: <Building2 size={32} />,
     title: "Consultoria em Investimento Imobiliário",
     description:
@@ -50,6 +51,7 @@ const services = [
     ],
   },
   {
+    id: "avaliacao",
     icon: <Award size={32} />,
     title: "Avaliação Imobiliária",
     description:
@@ -62,6 +64,7 @@ const services = [
     ],
   },
   {
+    id: "analise",
     icon: <BookOpen size={32} />,
     title: "Análise & Estudos de Mercado",
     description:
@@ -75,6 +78,7 @@ const services = [
     ],
   },
   {
+    id: "formacao",
     icon: <GraduationCap size={32} />,
     title: "Formação & Docência",
     description:
@@ -88,6 +92,7 @@ const services = [
     ],
   },
   {
+    id: "promocao",
     icon: <TrendingUp size={32} />,
     title: "Promoção Imobiliária",
     description:
@@ -101,6 +106,7 @@ const services = [
     ],
   },
   {
+    id: "conferencias",
     icon: <Users size={32} />,
     title: "Conferências & Media",
     description:
@@ -210,7 +216,7 @@ export default function Servicos() {
                     </li>
                   ))}
                 </ul>
-                <Link href={`/trabalhos-realizados#${s.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                <Link href={`/trabalhos-realizados#${s.id}`}>
                   <button
                     className="mt-6 flex items-center gap-2 px-4 py-2 rounded-lg font-body text-sm font-semibold transition-all duration-200"
                     style={{
