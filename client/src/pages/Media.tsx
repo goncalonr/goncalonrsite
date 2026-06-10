@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect, useRef } from "react";
-import { ExternalLink, Tv, Radio, Mic, Users } from "lucide-react";
+import { ExternalLink, Tv, Radio, Mic, Users, Newspaper } from "lucide-react";
 
 const HERO_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663743757445/JUfqqZk7FjJcmvmEM29gGD/hero-bg-7XiqAvgKdLrMDZtKeF4erg.webp";
@@ -203,6 +203,7 @@ const typeIcon: Record<string, React.ReactElement> = {
   radio: <Radio size={14} />,
   podcast: <Mic size={14} />,
   youtube: <Users size={14} />,
+  article: <Newspaper size={14} />,
 };
 
 const typeLabel: Record<string, string> = {
@@ -210,6 +211,7 @@ const typeLabel: Record<string, string> = {
   radio: "Rádio",
   podcast: "Podcast",
   youtube: "YouTube",
+  article: "Artigo",
 };
 
 const typeColor: Record<string, string> = {
@@ -217,6 +219,7 @@ const typeColor: Record<string, string> = {
   radio: "oklch(0.42 0.15 175)",
   podcast: "oklch(0.45 0.15 250)",
   youtube: "oklch(0.42 0.12 145)",
+  article: "oklch(0.48 0.12 60)",
 };
 
 export default function Media() {

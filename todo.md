@@ -86,4 +86,6 @@
 - [x] Added 6 articles from Idealista to Media page
 - [x] Organized all media items chronologically (most recent first)
 - [x] Website fully functional and ready for deployment
+- [x] Corrected media source types (TV, Radio, Podcast, Article vs YouTube)
+- [x] Verified both Articles and Media pages display correctly
 - [ ] Publish website and activate Heartbeat cron job for daily sync (user action required)
