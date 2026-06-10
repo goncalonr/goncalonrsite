@@ -14,7 +14,7 @@ const SOURCES = [
   { id: "all", label: "Todos" },
   { id: "Out of the Box", label: "Out of the Box" },
   { id: "Doutor Finanças", label: "Doutor Finanças" },
-  { id: "Outros", label: "Outros" },
+  { id: "other", label: "Outros" },
 ];
 
 export default function Artigos() {

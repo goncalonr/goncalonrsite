@@ -61,6 +61,14 @@ const mediaItems: MediaItem[] = [
     type: "tv",
   },
   {
+    title: "Demografia Reconfigura Habitação: Coliving e Casas Senior a Crescer",
+    program: "Idealista",
+    description: "Análise sobre como a demografia está a reconfigurar o mercado de habitação, com crescimento de coliving e casas para seniores.",
+    date: "15 Jan 2026",
+    url: "https://www.idealista.pt/news/imobiliario/habitacao/2026/01/15/73462-demografia-reconfigura-habitacao-coliving-e-casas-senior-a-crescer",
+    type: "youtube",
+  },
+  {
     title: "Ciclos do Mercado Imobiliário",
     program: "O Fundador Podcast",
     description: "Entrevista aprofundada sobre os ciclos do mercado imobiliário, as suas dinâmicas e o que os investidores devem saber.",
@@ -93,6 +101,14 @@ const mediaItems: MediaItem[] = [
     type: "radio",
   },
   {
+    title: "Imobiliário em 2023 é um Mercado em Mudança que Exige Adaptação",
+    program: "Idealista",
+    description: "Análise sobre o mercado imobiliário em 2023 e as mudanças que exigem adaptação dos profissionais do setor.",
+    date: "19 Jun 2023",
+    url: "https://www.idealista.pt/news/imobiliario/habitacao/2023/06/19/58301-imobiliario-em-2023-e-um-mercado-em-mudanca-que-exige-adaptacao",
+    type: "youtube",
+  },
+  {
     title: "Lógica, desafios e paixão pelo mercado imobiliário",
     program: "Casafari Insights",
     description: "Entrevista sobre a visão do mercado imobiliário, os seus desafios e a paixão que move Gonçalo Nascimento Rodrigues.",
@@ -117,6 +133,14 @@ const mediaItems: MediaItem[] = [
     type: "youtube",
   },
   {
+    title: "Comprar ou Arrendar Casa em Portugal: Preços Vão Descer em 2024",
+    program: "Idealista",
+    description: "Análise sobre as perspetivas do mercado imobiliário português em 2024, comparando as opções de compra e arrendamento.",
+    date: "4 Abr 2024",
+    url: "https://www.idealista.pt/news/imobiliario/habitacao/2024/04/04/63448-comprar-ou-arrendar-casa-em-portugal-precos-vao-descer-em-2024",
+    type: "youtube",
+  },
+  {
     title: "Impacto da COVID-19 no Mercado Imobiliário",
     program: "AproximoCast",
     description: "Primeiro episódio do AproximoCast, onde analisa o impacto da pandemia no mercado imobiliário português.",
@@ -138,6 +162,22 @@ const mediaItems: MediaItem[] = [
     description: "Nesta Masterclass, Gonçalo Nascimento Rodrigues reflete sobre as características dos ativos imobiliários, os ciclos dos mercados globais e o futuro do investimento nas cidades.",
     date: "2020",
     url: "https://youtu.be/m9u4M3-lOjQ?si=frZfApjbBcMGdKgj",
+    type: "youtube",
+  },
+  {
+    title: "Desafio Real Estate Talks: O Presente e Futuro do Imobiliário em Debate",
+    program: "Idealista",
+    description: "Participação no Desafio Real Estate Talks, evento que debate o presente e futuro do setor imobiliário português.",
+    date: "8 Jun 2020",
+    url: "https://www.idealista.pt/news/imobiliario/habitacao/2020/06/08/43590-desafio-real-estate-talks-o-presente-e-futuro-do-imobiliario-em-debate-a-partir-de-18",
+    type: "youtube",
+  },
+  {
+    title: "O Desafio está de Volta: Presente e Futuro do Setor Imobiliário Debatido",
+    program: "Idealista",
+    description: "Participação no evento O Desafio, que reúne profissionais do setor imobiliário para debater o presente e futuro do mercado.",
+    date: "8 Mai 2019",
+    url: "https://www.idealista.pt/news/imobiliario/habitacao/2019/05/08/39586-o-desafio-esta-de-volta-presente-e-futuro-do-setor-imobiliario-debatido-este-mes-em",
     type: "youtube",
   },
   {

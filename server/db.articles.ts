@@ -1,6 +1,6 @@
 import { getDb } from "./db";
 import { articles } from "../drizzle/schema";
-import { eq, isNull, not } from "drizzle-orm";
+import { eq, isNull, not, and, ne } from "drizzle-orm";
 import { load } from "cheerio";
 
 /**
@@ -364,14 +364,27 @@ export async function getArticlesBySource(source: string, limit: number = 100, o
   }
 
   try {
+    // Handle "other" filter to group non-standard sources
+    let whereClause;
+    if (source === "other") {
+      // Get articles that are NOT from Out of the Box or Doutor Finanças
+      whereClause = and(
+        ne(articles.source, "Out of the Box"),
+        ne(articles.source, "Doutor Finanças"),
+        not(isNull(articles.author))
+      );
+    } else {
+      whereClause = eq(articles.source, source);
+    }
+
     const result = await database
       .select()
       .from(articles)
-      .where(eq(articles.source, source))
+      .where(whereClause)
       .limit(limit)
       .offset(offset);
 
-    const total = await database.select().from(articles).where(eq(articles.source, source));
+    const total = await database.select().from(articles).where(whereClause);
 
     return { articles: result, total: total.length };
   } catch (error) {
