@@ -40,7 +40,7 @@ type MediaItem = {
   description: string;
   date: string;
   url: string;
-  type: "tv" | "radio" | "podcast" | "youtube";
+  type: "tv" | "radio" | "podcast" | "youtube" | "article";
 };
 
 const mediaItems: MediaItem[] = [
@@ -66,7 +66,7 @@ const mediaItems: MediaItem[] = [
     description: "Análise sobre como a demografia está a reconfigurar o mercado de habitação, com crescimento de coliving e casas para seniores.",
     date: "15 Jan 2026",
     url: "https://www.idealista.pt/news/imobiliario/habitacao/2026/01/15/73462-demografia-reconfigura-habitacao-coliving-e-casas-senior-a-crescer",
-    type: "youtube",
+    type: "article",
   },
   {
     title: "Ciclos do Mercado Imobiliário",
@@ -82,7 +82,7 @@ const mediaItems: MediaItem[] = [
     description: "Análise sobre as perspetivas do mercado imobiliário português em 2024, comparando as opções de compra e arrendamento.",
     date: "4 Abr 2024",
     url: "https://www.idealista.pt/news/imobiliario/habitacao/2024/04/04/63448-comprar-ou-arrendar-casa-em-portugal-precos-vao-descer-em-2024",
-    type: "youtube",
+    type: "article",
   },
   {
     title: "No Final de Contas",
@@ -114,7 +114,7 @@ const mediaItems: MediaItem[] = [
     description: "Análise sobre o mercado imobiliário em 2023 e as mudanças que exigem adaptação dos profissionais do setor.",
     date: "19 Jun 2023",
     url: "https://www.idealista.pt/news/imobiliario/habitacao/2023/06/19/58301-imobiliario-em-2023-e-um-mercado-em-mudanca-que-exige-adaptacao",
-    type: "youtube",
+    type: "article",
   },
   {
     title: "Lógica, desafios e paixão pelo mercado imobiliário",
@@ -122,7 +122,7 @@ const mediaItems: MediaItem[] = [
     description: "Entrevista sobre a visão do mercado imobiliário, os seus desafios e a paixão que move Gonçalo Nascimento Rodrigues.",
     date: "2022",
     url: "https://pt.casafari.com/insights-pt/casafari-x-goncalo-n-rodrigues-logica-desafios-e-paixao-pelo-mercado-imobiliario/",
-    type: "youtube",
+    type: "article",
   },
   {
     title: "Imobiliário: tendências e riscos em 2022",
@@ -170,7 +170,7 @@ const mediaItems: MediaItem[] = [
     description: "Participação no Desafio Real Estate Talks, evento que debate o presente e futuro do setor imobiliário português.",
     date: "8 Jun 2020",
     url: "https://www.idealista.pt/news/imobiliario/habitacao/2020/06/08/43590-desafio-real-estate-talks-o-presente-e-futuro-do-imobiliario-em-debate-a-partir-de-18",
-    type: "youtube",
+    type: "article",
   },
   {
     title: "Imobiliário em 2020",
@@ -178,7 +178,7 @@ const mediaItems: MediaItem[] = [
     description: "Análise sobre o mercado imobiliário em 2020 e o impacto da pandemia no setor.",
     date: "27 Mar 2020",
     url: "https://www.idealista.pt/news/arquivo/2020/03/27",
-    type: "youtube",
+    type: "article",
   },
   {
     title: "O Desafio está de Volta: Presente e Futuro do Setor Imobiliário Debatido",
@@ -186,7 +186,7 @@ const mediaItems: MediaItem[] = [
     description: "Participação no evento O Desafio, que reúne profissionais do setor imobiliário para debater o presente e futuro do mercado.",
     date: "8 Mai 2019",
     url: "https://www.idealista.pt/news/imobiliario/habitacao/2019/05/08/39586-o-desafio-esta-de-volta-presente-e-futuro-do-setor-imobiliario-debatido-este-mes-em",
-    type: "youtube",
+    type: "article",
   },
   {
     title: "De Pessoas para Pessoas",
