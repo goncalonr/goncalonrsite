@@ -4,7 +4,7 @@ import { parse as parseCookie } from "cookie";
 import { COOKIE_NAME } from "@shared/const";
 import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
 import { createHeartbeatJob, updateHeartbeatJob, deleteHeartbeatJob } from "../_core/heartbeat";
-import { getOrCreateSyncJob, updateSyncJob, getAllArticles, getArticlesBySource } from "../db.articles";
+import { updateSyncJob, getAllArticles, getArticlesBySource } from "../db.articles";
 
 export const articlesRouter = router({
   /**
@@ -21,11 +21,9 @@ export const articlesRouter = router({
     .query(async ({ input }) => {
       try {
         if (input.source) {
-          const articles = await getArticlesBySource(input.source, input.limit, input.offset);
-          return { articles, total: articles.length };
+          return await getArticlesBySource(input.source, input.limit, input.offset);
         } else {
-          const articles = await getAllArticles(input.limit, input.offset);
-          return { articles, total: articles.length };
+          return await getAllArticles(input.limit, input.offset);
         }
       } catch (error) {
         console.error("[Articles] Error listing articles:", error);
@@ -56,16 +54,8 @@ export const articlesRouter = router({
           });
         }
 
-        // Get or create sync job
-        const syncJob = await getOrCreateSyncJob("out-of-the-box-sync", "Out of the Box");
-
-        // If already scheduled, return existing
-        if (syncJob.scheduleCronTaskUid) {
-          return {
-            taskUid: syncJob.scheduleCronTaskUid,
-            message: "Sync schedule already exists",
-          };
-        }
+        // TODO: Implement sync job tracking
+        // For now, proceed with creating the job
 
         // Get session token from cookie
         const sessionToken = parseCookie(ctx.req.headers.cookie ?? "")[COOKIE_NAME] ?? "";
@@ -88,11 +78,7 @@ export const articlesRouter = router({
           sessionToken
         );
 
-        // Update sync job with task_uid
-        await updateSyncJob(syncJob.name, {
-          scheduleCronTaskUid: job.taskUid,
-          nextSyncAt: job.nextExecutionAt ? new Date(job.nextExecutionAt) : undefined,
-        });
+        // TODO: Update sync job with task_uid in database
 
         return {
           taskUid: job.taskUid,

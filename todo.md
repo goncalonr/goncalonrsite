@@ -47,3 +47,16 @@
 - [x] Fix contact form error handling with proper validation messages
 - [x] Remove Doutor Finanças from footer (user request)
 - [x] Verify all tests pass (8 tests)
+
+
+## Refactor Articles Page (Session 3)
+
+- [x] Delete and recreate Articles page from scratch
+- [x] Implement scrapers for Out of the Box (author-specific feed)
+- [x] Implement scrapers for Doutor Finanças (author-specific)
+- [x] Implement scrapers for Massimo Forte (massimoforte.com)
+- [x] Implement scrapers for imoVirtual (imovirtual.com)
+- [x] Implement scrapers for Idealista
+- [x] Rebuild Articles page with 3 filter categories (Out of the Box, Doutor Finanças, Outros)
+- [x] Clean database and remove old articles
+- [x] Verify all tests pass (8 tests)

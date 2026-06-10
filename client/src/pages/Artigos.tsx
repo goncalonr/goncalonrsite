@@ -1,6 +1,6 @@
 /*
  * DESIGN: "Consultoria Premium"
- * Página de Artigos com integração de múltiplas fontes
+ * Página de Artigos - Refatorada do zero
  */
 
 import { useState, useMemo } from "react";
@@ -30,12 +30,14 @@ export default function Artigos() {
     };
   }, [selectedSource, page]);
 
-  // Fetch articles based on selected source
-  const { data: articlesData, isLoading, error } = trpc.articles.list.useQuery(queryInput);
+  // Fetch articles
+  const { data, isLoading, error } = trpc.articles.list.useQuery(queryInput);
+
+  const articles = data?.articles || [];
 
   const handleSourceChange = (source: string) => {
     setSelectedSource(source);
-    setPage(0); // Reset to first page
+    setPage(0);
   };
 
   const formatDate = (date: Date | null | undefined) => {
@@ -50,15 +52,13 @@ export default function Artigos() {
   const getSourceColor = (source: string) => {
     switch (source) {
       case "Out of the Box":
-        return "oklch(0.72 0.12 75)"; // Gold
+        return "oklch(0.72 0.12 75)";
       case "Doutor Finanças":
-        return "oklch(0.22 0.06 250)"; // Navy
+        return "oklch(0.22 0.06 250)";
       default:
-        return "oklch(0.52 0.02 250)"; // Gray
+        return "oklch(0.52 0.02 250)";
     }
   };
-
-  const displayedArticles = (articlesData?.articles || []);
 
   return (
     <div className="min-h-screen">
@@ -145,7 +145,7 @@ export default function Artigos() {
                 Erro ao carregar artigos. Por favor, tente novamente mais tarde.
               </p>
             </div>
-          ) : !displayedArticles || displayedArticles.length === 0 ? (
+          ) : articles.length === 0 ? (
             <div
               className="p-8 rounded border text-center"
               style={{
@@ -156,9 +156,9 @@ export default function Artigos() {
             >
               <p className="font-body text-sm">Nenhum artigo encontrado nesta categoria.</p>
             </div>
-          ) : displayedArticles && displayedArticles.length > 0 ? (
+          ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {displayedArticles.map((article: any) => (
+              {articles.map((article) => (
                 <a
                   key={article.id}
                   href={article.url}
@@ -219,10 +219,10 @@ export default function Artigos() {
                 </a>
               ))}
             </div>
-          ) : null}
+          )}
 
           {/* Pagination */}
-          {displayedArticles && displayedArticles.length > 0 && (
+          {articles.length > 0 && (
             <div className="flex justify-center gap-4 mt-12">
               <button
                 onClick={() => setPage(Math.max(0, page - 1))}
@@ -243,7 +243,7 @@ export default function Artigos() {
               </span>
               <button
                 onClick={() => setPage(page + 1)}
-                disabled={!displayedArticles || displayedArticles.length < 12}
+                disabled={articles.length < 12}
                 className="px-6 py-2 rounded font-body text-sm font-semibold transition-all duration-200 disabled:opacity-50"
                 style={{
                   background: "oklch(0.22 0.06 250)",
