@@ -54,50 +54,38 @@ const serviceCategories = [
   {
     id: "consultoria",
     label: "Consultoria em Investimento Imobiliário",
-    icon: <Building2 size={24} />,
-    color: "oklch(0.62 0.22 30)", // Laranja vibrante
-    lightBg: "oklch(0.95 0.08 30)",
-    accentColor: "oklch(0.72 0.25 35)",
+    icon: <Building2 size={20} />,
+    color: "oklch(0.45 0.08 250)",
   },
   {
     id: "avaliacao",
     label: "Avaliação Imobiliária",
-    icon: <Award size={24} />,
-    color: "oklch(0.55 0.20 280)", // Azul profundo
-    lightBg: "oklch(0.93 0.08 280)",
-    accentColor: "oklch(0.68 0.22 280)",
+    icon: <Award size={20} />,
+    color: "oklch(0.45 0.08 250)",
   },
   {
     id: "analise",
     label: "Análise & Estudos de Mercado",
-    icon: <BarChart3 size={24} />,
-    color: "oklch(0.58 0.20 90)", // Verde esmeralda
-    lightBg: "oklch(0.94 0.08 90)",
-    accentColor: "oklch(0.70 0.22 90)",
+    icon: <BarChart3 size={20} />,
+    color: "oklch(0.45 0.08 250)",
   },
   {
     id: "formacao",
     label: "Formação & Docência",
-    icon: <GraduationCap size={24} />,
-    color: "oklch(0.60 0.20 200)", // Azul ciano
-    lightBg: "oklch(0.94 0.08 200)",
-    accentColor: "oklch(0.72 0.22 200)",
+    icon: <GraduationCap size={20} />,
+    color: "oklch(0.45 0.08 250)",
   },
   {
     id: "promocao",
     label: "Promoção Imobiliária",
-    icon: <Zap size={24} />,
-    color: "oklch(0.65 0.22 60)", // Amarelo-ouro
-    lightBg: "oklch(0.96 0.08 60)",
-    accentColor: "oklch(0.75 0.25 60)",
+    icon: <Zap size={20} />,
+    color: "oklch(0.45 0.08 250)",
   },
   {
     id: "conferencias",
     label: "Conferências & Media",
-    icon: <Megaphone size={24} />,
-    color: "oklch(0.58 0.20 320)", // Magenta
-    lightBg: "oklch(0.94 0.08 320)",
-    accentColor: "oklch(0.70 0.22 320)",
+    icon: <Megaphone size={20} />,
+    color: "oklch(0.45 0.08 250)",
   },
 ];
 
@@ -236,40 +224,28 @@ export default function TrabalhosRealizados() {
       </section>
 
       {/* Category Filters */}
-      <section className="py-16 md:py-20" style={{ background: "oklch(0.98 0.002 250)" }}>
+      <section className="py-12 md:py-16" style={{ background: "white" }}>
         <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="flex flex-wrap gap-3 justify-center">
             {serviceCategories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id as ServiceCategory)}
-                className="flex flex-col items-center gap-3 p-4 rounded-xl font-body font-semibold transition-all duration-300 hover:shadow-md"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg font-body text-sm font-semibold transition-all duration-200"
                 style={{
                   background:
                     selectedCategory === cat.id
                       ? cat.color
-                      : cat.lightBg,
+                      : "oklch(0.9 0.005 250)",
                   color:
                     selectedCategory === cat.id
                       ? "white"
-                      : cat.color,
-                  border: selectedCategory === cat.id ? `2px solid ${cat.color}` : `2px solid ${cat.lightBg}`,
-                  transform: selectedCategory === cat.id ? "scale(1.05)" : "scale(1)",
+                      : "oklch(0.22 0.06 250)",
+                  border: "1px solid " + (selectedCategory === cat.id ? cat.color : "oklch(0.85 0.01 250)"),
                 }}
               >
-                <div style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "40px",
-                  height: "40px",
-                  borderRadius: "8px",
-                  background: selectedCategory === cat.id ? "rgba(255,255,255,0.2)" : cat.color,
-                  color: selectedCategory === cat.id ? "white" : "white",
-                }}>
-                  {cat.icon}
-                </div>
-                <span className="text-xs text-center leading-tight">{cat.label}</span>
+                {cat.icon}
+                <span className="hidden sm:inline">{cat.label}</span>
               </button>
             ))}
           </div>
@@ -279,29 +255,15 @@ export default function TrabalhosRealizados() {
       {/* Works List */}
       <section ref={listRef} className="py-20 md:py-28" style={{ background: "oklch(0.98 0.002 250)" }}>
         <div className="container">
-          <div className="mb-12">
-            <div className="flex items-center gap-4 mb-4">
-              <div style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: "48px",
-                height: "48px",
-                borderRadius: "12px",
-                background: categoryInfo?.color,
-                color: "white",
-              }}>
-                {categoryInfo?.icon}
-              </div>
-              <h2
-                className="font-display text-3xl md:text-4xl font-semibold"
-                style={{ color: "oklch(0.22 0.06 250)" }}
-              >
-                {categoryInfo?.label}
-              </h2>
-            </div>
+          <div className="mb-8">
+            <h2
+              className="font-display text-3xl font-semibold mb-2"
+              style={{ color: "oklch(0.22 0.06 250)" }}
+            >
+              {categoryInfo?.label}
+            </h2>
             <div
-              className="w-16 h-1 rounded-full"
+              className="w-12 h-0.5"
               style={{ background: categoryInfo?.color }}
             />
           </div>
@@ -311,11 +273,11 @@ export default function TrabalhosRealizados() {
               filteredWorks.map((work, idx) => (
                 <div
                   key={idx}
-                  className="reveal p-6 md:p-8 rounded-xl transition-all duration-300 hover:shadow-lg"
+                  className="reveal p-6 md:p-8 rounded-lg"
                   style={{
                     background: "white",
-                    border: `2px solid ${categoryInfo?.color}`,
-                    borderLeft: `6px solid ${categoryInfo?.color}`,
+                    border: `1px solid ${categoryInfo?.color}`,
+                    borderLeft: `4px solid ${categoryInfo?.color}`,
                     transitionDelay: `${idx * 60}ms`,
                   }}
                 >
