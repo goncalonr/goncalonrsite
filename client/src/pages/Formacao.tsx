@@ -3,7 +3,7 @@
  * Página Formação - Programas de Formação Online
  */
 
-import { BookOpen, Mail, CheckCircle } from "lucide-react";
+import { BookOpen, Mail, CheckCircle, Loader2 } from "lucide-react";
 import { useState } from "react";
 
 const HERO_BG =
@@ -147,6 +147,15 @@ export default function Formacao() {
         className="py-20 md:py-28"
         style={{ background: "oklch(0.9 0.005 250)" }}
       >
+        <style>{`
+          @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+          .animate-spin {
+            animation: spin 1s linear infinite;
+          }
+        `}</style>
         <div className="container">
           <div className="max-w-2xl mx-auto">
             <div className="flex items-center justify-center mb-6">
@@ -194,6 +203,7 @@ export default function Formacao() {
                       borderColor: "oklch(0.85 0.01 250)",
                       background: "white",
                       color: "oklch(0.22 0.06 250)",
+                      opacity: loading ? 0.6 : 1,
                     }}
                   />
                   <input
@@ -208,6 +218,7 @@ export default function Formacao() {
                       borderColor: "oklch(0.85 0.01 250)",
                       background: "white",
                       color: "oklch(0.22 0.06 250)",
+                      opacity: loading ? 0.6 : 1,
                     }}
                   />
                 </div>
@@ -225,11 +236,12 @@ export default function Formacao() {
                     borderColor: error ? "oklch(0.6 0.15 30)" : "oklch(0.85 0.01 250)",
                     background: "white",
                     color: "oklch(0.22 0.06 250)",
+                    opacity: loading ? 0.6 : 1,
                   }}
                 />
 
                 {/* Checkbox de Consentimento RGPD */}
-                <div className="flex items-start gap-3 p-4 rounded-lg" style={{ background: "white" }}>
+                <div className="flex items-start gap-3 p-4 rounded-lg" style={{ background: "white", opacity: loading ? 0.6 : 1 }}>
                   <input
                     type="checkbox"
                     id="consent"
@@ -266,7 +278,7 @@ export default function Formacao() {
                 <button
                   type="submit"
                   disabled={loading || !consent}
-                  className="w-full px-6 py-3 rounded-lg font-body font-semibold transition-all duration-200"
+                  className="w-full px-6 py-3 rounded-lg font-body font-semibold transition-all duration-200 flex items-center justify-center gap-2"
                   style={{
                     background: "oklch(0.72 0.12 75)",
                     color: "white",
@@ -284,7 +296,14 @@ export default function Formacao() {
                     }
                   }}
                 >
-                  {loading ? "A enviar..." : "Notificar-me"}
+                  {loading ? (
+                    <>
+                      <Loader2 size={18} className="animate-spin" />
+                      <span>A enviar...</span>
+                    </>
+                  ) : (
+                    "Notificar-me"
+                  )}
                 </button>
               </form>
             )}
