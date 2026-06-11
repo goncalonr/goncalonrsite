@@ -3,11 +3,17 @@
  * Página Formação - Programas de Formação Online
  */
 
-import { BookOpen, Mail, CheckCircle, Loader2, ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { BookOpen, Mail, CheckCircle, Loader2, ArrowRight, AlertCircle } from "lucide-react";
+import { useState, useCallback } from "react";
 
 const HERO_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663743757445/JUfqqZk7FjJcmvmEM29gGD/services-bg-JH9ukKKKMYdmTUM5vidAzb.webp";
+
+// Validação de email
+const isValidEmail = (email: string) => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+};
 
 export default function Formacao() {
   const [firstName, setFirstName] = useState("");
@@ -18,9 +24,45 @@ export default function Formacao() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // Estados de validação
+  const [touched, setTouched] = useState({
+    firstName: false,
+    lastName: false,
+    email: false,
+  });
+
+  // Validações individuais
+  const errors = {
+    firstName: touched.firstName && firstName.trim() === "" ? "O primeiro nome é obrigatório" : "",
+    lastName: touched.lastName && lastName.trim() === "" ? "O último nome é obrigatório" : "",
+    email: touched.email && email.trim() === "" ? "O email é obrigatório" : 
+           touched.email && email.trim() !== "" && !isValidEmail(email) ? "Email inválido" : "",
+  };
+
+  // Verificar se o formulário é válido
+  const isFormValid = 
+    firstName.trim() !== "" &&
+    lastName.trim() !== "" &&
+    email.trim() !== "" &&
+    isValidEmail(email) &&
+    consent;
+
+  const handleBlur = useCallback((field: keyof typeof touched) => {
+    setTouched(prev => ({ ...prev, [field]: true }));
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+
+    // Marcar todos os campos como tocados
+    setTouched({ firstName: true, lastName: true, email: true });
+
+    // Validar todos os campos
+    if (!firstName.trim() || !lastName.trim() || !email.trim() || !isValidEmail(email)) {
+      setError("Por favor, preencha todos os campos corretamente.");
+      return;
+    }
 
     if (!consent) {
       setError("Por favor, aceite os termos de privacidade para continuar.");
@@ -37,6 +79,7 @@ export default function Formacao() {
       setLastName("");
       setEmail("");
       setConsent(false);
+      setTouched({ firstName: false, lastName: false, email: false });
       // Resetar mensagem de sucesso após 8 segundos
       setTimeout(() => setSubmitted(false), 8000);
     } catch (err) {
@@ -258,54 +301,87 @@ export default function Formacao() {
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 {/* Nome e Apelido */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input
-                    type="text"
-                    placeholder="Primeiro Nome"
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    required
-                    disabled={loading}
-                    className="px-4 py-3 rounded-lg font-body text-sm border"
-                    style={{
-                      borderColor: "oklch(0.85 0.01 250)",
-                      background: "white",
-                      color: "oklch(0.22 0.06 250)",
-                      opacity: loading ? 0.6 : 1,
-                    }}
-                  />
-                  <input
-                    type="text"
-                    placeholder="Último Nome"
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    required
-                    disabled={loading}
-                    className="px-4 py-3 rounded-lg font-body text-sm border"
-                    style={{
-                      borderColor: "oklch(0.85 0.01 250)",
-                      background: "white",
-                      color: "oklch(0.22 0.06 250)",
-                      opacity: loading ? 0.6 : 1,
-                    }}
-                  />
+                  <div>
+                    <input
+                      type="text"
+                      placeholder="Primeiro Nome"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      onBlur={() => handleBlur("firstName")}
+                      required
+                      disabled={loading}
+                      className="w-full px-4 py-3 rounded-lg font-body text-sm border"
+                      style={{
+                        borderColor: errors.firstName ? "oklch(0.6 0.15 30)" : "oklch(0.85 0.01 250)",
+                        background: "white",
+                        color: "oklch(0.22 0.06 250)",
+                        opacity: loading ? 0.6 : 1,
+                      }}
+                    />
+                    {errors.firstName && (
+                      <div className="flex items-center gap-1 mt-1">
+                        <AlertCircle size={14} style={{ color: "oklch(0.6 0.15 30)" }} />
+                        <p className="font-body text-xs" style={{ color: "oklch(0.6 0.15 30)" }}>
+                          {errors.firstName}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                  <div>
+                    <input
+                      type="text"
+                      placeholder="Último Nome"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                      onBlur={() => handleBlur("lastName")}
+                      required
+                      disabled={loading}
+                      className="w-full px-4 py-3 rounded-lg font-body text-sm border"
+                      style={{
+                        borderColor: errors.lastName ? "oklch(0.6 0.15 30)" : "oklch(0.85 0.01 250)",
+                        background: "white",
+                        color: "oklch(0.22 0.06 250)",
+                        opacity: loading ? 0.6 : 1,
+                      }}
+                    />
+                    {errors.lastName && (
+                      <div className="flex items-center gap-1 mt-1">
+                        <AlertCircle size={14} style={{ color: "oklch(0.6 0.15 30)" }} />
+                        <p className="font-body text-xs" style={{ color: "oklch(0.6 0.15 30)" }}>
+                          {errors.lastName}
+                        </p>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 {/* Email */}
-                <input
-                  type="email"
-                  placeholder="O seu email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  disabled={loading}
-                  className="px-4 py-3 rounded-lg font-body text-sm border"
-                  style={{
-                    borderColor: error ? "oklch(0.6 0.15 30)" : "oklch(0.85 0.01 250)",
-                    background: "white",
-                    color: "oklch(0.22 0.06 250)",
-                    opacity: loading ? 0.6 : 1,
-                  }}
-                />
+                <div>
+                  <input
+                    type="email"
+                    placeholder="O seu email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    onBlur={() => handleBlur("email")}
+                    required
+                    disabled={loading}
+                    className="w-full px-4 py-3 rounded-lg font-body text-sm border"
+                    style={{
+                      borderColor: errors.email ? "oklch(0.6 0.15 30)" : "oklch(0.85 0.01 250)",
+                      background: "white",
+                      color: "oklch(0.22 0.06 250)",
+                      opacity: loading ? 0.6 : 1,
+                    }}
+                  />
+                  {errors.email && (
+                    <div className="flex items-center gap-1 mt-1">
+                      <AlertCircle size={14} style={{ color: "oklch(0.6 0.15 30)" }} />
+                      <p className="font-body text-xs" style={{ color: "oklch(0.6 0.15 30)" }}>
+                        {errors.email}
+                      </p>
+                    </div>
+                  )}
+                </div>
 
                 {/* Checkbox de Consentimento RGPD */}
                 <div className="flex items-start gap-3 p-4 rounded-lg" style={{ background: "white", opacity: loading ? 0.6 : 1 }}>
@@ -344,21 +420,21 @@ export default function Formacao() {
                 {/* Botão de Envio */}
                 <button
                   type="submit"
-                  disabled={loading || !consent}
+                  disabled={loading || !isFormValid}
                   className="w-full px-6 py-3 rounded-lg font-body font-semibold transition-all duration-200 flex items-center justify-center gap-2"
                   style={{
                     background: "oklch(0.72 0.12 75)",
                     color: "white",
-                    opacity: loading || !consent ? 0.6 : 1,
-                    cursor: loading || !consent ? "not-allowed" : "pointer",
+                    opacity: loading || !isFormValid ? 0.6 : 1,
+                    cursor: loading || !isFormValid ? "not-allowed" : "pointer",
                   }}
                   onMouseEnter={(e) => {
-                    if (!loading && consent) {
+                    if (!loading && isFormValid) {
                       (e.currentTarget as HTMLButtonElement).style.opacity = "0.9";
                     }
                   }}
                   onMouseLeave={(e) => {
-                    if (!loading && consent) {
+                    if (!loading && isFormValid) {
                       (e.currentTarget as HTMLButtonElement).style.opacity = "1";
                     }
                   }}
@@ -376,12 +452,15 @@ export default function Formacao() {
             )}
 
             {error && (
-              <p
-                className="font-body text-sm text-center mt-3"
-                style={{ color: "oklch(0.6 0.15 30)" }}
-              >
-                {error}
-              </p>
+              <div className="flex items-center gap-2 p-3 rounded-lg mt-4" style={{ background: "oklch(0.9 0.1 30)" }}>
+                <AlertCircle size={18} style={{ color: "oklch(0.6 0.15 30)" }} />
+                <p
+                  className="font-body text-sm"
+                  style={{ color: "oklch(0.6 0.15 30)" }}
+                >
+                  {error}
+                </p>
+              </div>
             )}
           </div>
         </div>
