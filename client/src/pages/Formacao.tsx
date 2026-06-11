@@ -10,7 +10,10 @@ const HERO_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663743757445/JUfqqZk7FjJcmvmEM29gGD/services-bg-JH9ukKKKMYdmTUM5vidAzb.webp";
 
 export default function Formacao() {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -18,13 +21,22 @@ export default function Formacao() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+
+    if (!consent) {
+      setError("Por favor, aceite os termos de privacidade para continuar.");
+      return;
+    }
+
     setLoading(true);
 
     try {
       // Simular envio de email - em produção, isso seria uma chamada a um endpoint
       await new Promise((resolve) => setTimeout(resolve, 500));
       setSubmitted(true);
+      setFirstName("");
+      setLastName("");
       setEmail("");
+      setConsent(false);
       // Resetar mensagem de sucesso após 5 segundos
       setTimeout(() => setSubmitted(false), 5000);
     } catch (err) {
@@ -150,7 +162,7 @@ export default function Formacao() {
               className="font-body text-base text-center mb-8"
               style={{ color: "oklch(0.52 0.02 250)" }}
             >
-              Deixe o seu email para ser notificado quando os programas de formação forem lançados.
+              Deixe os seus dados para ser notificado quando os programas de formação forem lançados.
             </p>
 
             {submitted ? (
@@ -167,7 +179,40 @@ export default function Formacao() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                {/* Nome e Apelido */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    placeholder="Primeiro Nome"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    required
+                    disabled={loading}
+                    className="px-4 py-3 rounded-lg font-body text-sm border"
+                    style={{
+                      borderColor: "oklch(0.85 0.01 250)",
+                      background: "white",
+                      color: "oklch(0.22 0.06 250)",
+                    }}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Último Nome"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    required
+                    disabled={loading}
+                    className="px-4 py-3 rounded-lg font-body text-sm border"
+                    style={{
+                      borderColor: "oklch(0.85 0.01 250)",
+                      background: "white",
+                      color: "oklch(0.22 0.06 250)",
+                    }}
+                  />
+                </div>
+
+                {/* Email */}
                 <input
                   type="email"
                   placeholder="O seu email"
@@ -175,30 +220,66 @@ export default function Formacao() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   disabled={loading}
-                  className="flex-1 px-4 py-3 rounded-lg font-body text-sm border"
+                  className="px-4 py-3 rounded-lg font-body text-sm border"
                   style={{
                     borderColor: error ? "oklch(0.6 0.15 30)" : "oklch(0.85 0.01 250)",
                     background: "white",
                     color: "oklch(0.22 0.06 250)",
                   }}
                 />
+
+                {/* Checkbox de Consentimento RGPD */}
+                <div className="flex items-start gap-3 p-4 rounded-lg" style={{ background: "white" }}>
+                  <input
+                    type="checkbox"
+                    id="consent"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    disabled={loading}
+                    className="mt-1 cursor-pointer"
+                    style={{
+                      accentColor: "oklch(0.72 0.12 75)",
+                      cursor: loading ? "not-allowed" : "pointer",
+                    }}
+                  />
+                  <label
+                    htmlFor="consent"
+                    className="font-body text-sm cursor-pointer"
+                    style={{
+                      color: "oklch(0.52 0.02 250)",
+                      cursor: loading ? "not-allowed" : "pointer",
+                    }}
+                  >
+                    Concordo em receber notificações sobre os programas de formação e aceito a{" "}
+                    <a
+                      href="/contacto"
+                      className="font-semibold"
+                      style={{ color: "oklch(0.72 0.12 75)" }}
+                    >
+                      política de privacidade
+                    </a>
+                    . Os seus dados serão tratados de acordo com o RGPD.
+                  </label>
+                </div>
+
+                {/* Botão de Envio */}
                 <button
                   type="submit"
-                  disabled={loading}
-                  className="px-6 py-3 rounded-lg font-body font-semibold transition-all duration-200 whitespace-nowrap"
+                  disabled={loading || !consent}
+                  className="w-full px-6 py-3 rounded-lg font-body font-semibold transition-all duration-200"
                   style={{
                     background: "oklch(0.72 0.12 75)",
                     color: "white",
-                    opacity: loading ? 0.7 : 1,
-                    cursor: loading ? "not-allowed" : "pointer",
+                    opacity: loading || !consent ? 0.6 : 1,
+                    cursor: loading || !consent ? "not-allowed" : "pointer",
                   }}
                   onMouseEnter={(e) => {
-                    if (!loading) {
+                    if (!loading && consent) {
                       (e.currentTarget as HTMLButtonElement).style.opacity = "0.9";
                     }
                   }}
                   onMouseLeave={(e) => {
-                    if (!loading) {
+                    if (!loading && consent) {
                       (e.currentTarget as HTMLButtonElement).style.opacity = "1";
                     }
                   }}
