@@ -92,84 +92,149 @@ const serviceCategories = [
 const works: Work[] = [
   // Consultoria em Investimento Imobiliário
   {
-    title: "Montagem de Dossier de Investimento",
-    description: "Resort de 4 estrelas no Algarve, com vista à angariação de parceiros investidores interessados na reabilitação total do empreendimento. Trabalho envolveu análise do mercado hoteleiro e imobiliário local e avaliação da parceria.",
+    title: "Consultoria em processo de M&A para Colégio Internacional",
+    description: "Assessoria estratégica em processo de fusão e aquisição.",
     category: "consultoria",
-    client: "Promotor Imobiliário",
   },
   {
-    title: "Estudo de Rentabilização de Carteira",
-    description: "Património imobiliário residencial arrendado, em Lisboa, para Cliente particular nacional. Objetivo: aumentar rentabilidade da carteira.",
+    title: "Montagem de Dossier de Financiamento para projeto de Alojamento Local em Lisboa",
+    description: "Estruturação de documentação financeira para angariação de financiamento.",
     category: "consultoria",
-    client: "Cliente Particular",
   },
   {
-    title: "Procurement de Edifício de Escritórios",
-    description: "Para cliente institucional. Trabalho envolveu a pesquisa de espaço adequado, após briefing inicial com o cliente, visitas a imóveis, escolha final do imóvel adequado, condução do processo negocial e fecho.",
+    title: "Análise de mercado na região de Lisboa para investimentos em buy-to-let",
+    description: "Análise de oportunidades de investimento para investidor particular.",
     category: "consultoria",
-    client: "Cliente Institucional",
   },
   {
-    title: "Plano Estratégico de Portfolio Imobiliário",
-    description: "Em Lisboa para cliente nacional. Trabalho envolveu profundo estudo de mercado, definição de potenciais produtos para cada imóvel, análise da viabilidade dos investimentos e orientações estratégicas.",
+    title: "Procurement de edifício de escritórios para Family Office português",
+    description: "Identificação e aquisição de espaço de escritórios adequado.",
     category: "consultoria",
-    client: "Cliente Nacional",
   },
   {
-    title: "Reposicionamento de Carteira Imobiliária",
-    description: "Em Lisboa e reestruturação dos financiamentos, para Promotor imobiliário nacional, no valor de 2,5 Milhões EUR.",
+    title: "Procurement de imóveis de buy-to-let para investidor particular",
+    description: "Seleção e aquisição de imóveis para investimento em arrendamento.",
     category: "consultoria",
-    client: "Promotor Imobiliário",
   },
-  {
-    title: "Estratégia de Investimento em Activos Buy-to-Let",
-    description: "Para investidor particular de definição de estratégia de investimento em activos buy-to-let na Linha de Sintra.",
-    category: "consultoria",
-    client: "Investidor Particular",
-  },
-  // Análise & Estudos de Mercado
-  {
-    title: "Estudo de Mercado e Definição de Produto",
-    description: "Desenvolvimento imobiliário residencial em Ponta Delgada, Açores, para Promotor Imobiliário nacional.",
-    category: "analise",
-    client: "Promotor Imobiliário",
-  },
-  {
-    title: "Estudo Comercial e de Rentabilização",
-    description: "Diversos imóveis em Lisboa, para Cliente nacional. Trabalho envolveu análise de mercado e proposta de produto imobiliário.",
-    category: "analise",
-    client: "Cliente Nacional",
-  },
-  {
-    title: "Compilação e Análise de Informação de Mercado",
-    description: "Do mercado imobiliário nacional para Private Equity internacional.",
-    category: "analise",
-    client: "Private Equity Internacional",
-  },
-  {
-    title: "Estudos de Rentabilização de Imóveis",
-    description: "Provenientes de crédito mal-parado para Instituição Bancária nacional.",
-    category: "analise",
-    client: "Instituição Bancária",
-  },
-  {
-    title: "Estudo sobre o Mercado de Escritórios de Lisboa",
-    description: "Análise detalhada do mercado de escritórios de Lisboa para a empresa B. Prime.",
-    category: "analise",
-    client: "B. Prime",
-  },
+
   // Avaliação Imobiliária
   {
-    title: "Avaliação de Empresa",
-    description: "Avaliação de empresa detentora de unidade de saúde e alojamento sénior na Grande Lisboa.",
+    title: "Avaliação de Hotel de 4 estrelas em Lisboa para empresa portuguesa",
+    description: "Avaliação para fins contabilísticos de empreendimento hoteleiro.",
     category: "avaliacao",
-    client: "Cliente Institucional",
   },
   {
-    title: "Avaliação de Carteiras de Fundos de Investimento Imobiliário",
-    description: "Avaliação e propostas de refinanciamento das carteiras de 4 Fundos de Investimento Imobiliário Fechados, num montante global de 117 Milhões EUR, para uma Sociedade Gestora de Fundos Imobiliários nacional.",
+    title: "Avaliação de Unidade Residencial Sénior e Clínica",
+    description: "Avaliação de empreendimento multifuncional para cliente nacional.",
     category: "avaliacao",
-    client: "Sociedade Gestora de Fundos Imobiliários",
+  },
+  {
+    title: "Avaliação de imóvel residencial de investimento para fundo de investimento nacional",
+    description: "Avaliação de ativo residencial para carteira de fundo.",
+    category: "avaliacao",
+  },
+  {
+    title: "Avaliação de imóveis residenciais e comercial para fundos de investimento imobiliário",
+    description: "Avaliação de múltiplos ativos para fundos de investimento.",
+    category: "avaliacao",
+  },
+  {
+    title: "Avaliação de empresa de mediação imobiliária para aumento de capital",
+    description: "Avaliação de empresa para fins de aumento de capital.",
+    category: "avaliacao",
+  },
+
+  // Análise & Estudos de Mercado
+  {
+    title: "Plano estratégico de desenvolvimento imobiliário para portfolio de imóveis em Lisboa",
+    description: "Análise estratégica e plano de ação para proprietário nacional.",
+    category: "analise",
+  },
+  {
+    title: "Dossier de Investimento para empreendimento de Alojamento Local na Costa Alentejana",
+    description: "Análise de viabilidade e oportunidade de investimento.",
+    category: "analise",
+  },
+  {
+    title: "Dossier de Investimento para projeto de desenvolvimento turístico na Zona Oeste",
+    description: "Estudo de mercado e análise de rentabilidade para projeto turístico.",
+    category: "analise",
+  },
+  {
+    title: "Análise de métricas de mercado para Private Equity internacional",
+    description: "Análise de carteiras de NPL no âmbito de processo de análise de investimentos.",
+    category: "analise",
+  },
+  {
+    title: "Estudo de Mercado e definição de produto para desenvolvimento de projeto residencial em Ponta Delgada",
+    description: "Análise de mercado e posicionamento de produto para Promotor Imobiliário nacional.",
+    category: "analise",
+  },
+  {
+    title: "Estudo de Mercado e definição de produto para imóveis de investimento",
+    description: "Análise de oportunidades para carteira de imóveis de Banco português.",
+    category: "analise",
+  },
+
+  // Formação & Docência
+  {
+    title: "Docente da cadeira de Análise de Investimentos Imobiliários no ISCTE Executive Education",
+    description: "Coordenação e docência de módulo de análise de investimentos em pós-graduação.",
+    category: "formacao",
+  },
+  {
+    title: "Formação em Finanças e Investimentos Imobiliários para Banco português",
+    description: "Programa de formação especializada para equipa de Banco.",
+    category: "formacao",
+  },
+  {
+    title: "Formação em Finanças e Investimentos Imobiliários para diversas Sociedades Gestoras de Fundos de Investimento",
+    description: "Formação profissional para múltiplas sociedades gestoras.",
+    category: "formacao",
+  },
+  {
+    title: "Desenvolvimento de diversos planos de formação em Finanças e Investimentos Imobiliários",
+    description: "Programas de formação customizados para empresas de mediação imobiliária.",
+    category: "formacao",
+  },
+
+  // Promoção Imobiliária
+  {
+    title: "Estudo de Mercado e definição de produto para desenvolvimento de projeto residencial em Ponta Delgada",
+    description: "Análise de mercado e estratégia de produto para Promotor Imobiliário nacional.",
+    category: "promocao",
+  },
+  {
+    title: "Estudo de Mercado e definição de produto para imóveis de investimento propriedade de Banco português",
+    description: "Análise de oportunidades e estratégia de desenvolvimento.",
+    category: "promocao",
+  },
+
+  // Conferências & Media
+  {
+    title: "Encerramento da conferência anual da APFIPP de 2025",
+    description: "Orador no encerramento dedicado ao tema 'Uma solução para a poupança e para a habitação'.",
+    category: "conferencias",
+  },
+  {
+    title: "Palestrante na convenção anual da Zome em 2025 e 2026",
+    description: "Participação como orador em convenções anuais da Zome.",
+    category: "conferencias",
+  },
+  {
+    title: "Palestrante na convenção anual da KW em 2022",
+    description: "Apresentação em convenção anual da Keller Williams.",
+    category: "conferencias",
+  },
+  {
+    title: "Palestrante na convenção anual da Remax em 2022",
+    description: "Participação como orador em convenção anual da Remax.",
+    category: "conferencias",
+  },
+  {
+    title: "Palestrante na convenção anual da Rede Comprar Casa em 2017 e 2026",
+    description: "Apresentações em convenções anuais da Rede Comprar Casa.",
+    category: "conferencias",
   },
 ];
 
