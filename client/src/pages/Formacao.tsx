@@ -3,7 +3,7 @@
  * Página Formação - Programas de Formação Online
  */
 
-import { BookOpen, Mail, CheckCircle, Loader2 } from "lucide-react";
+import { BookOpen, Mail, CheckCircle, Loader2, ArrowRight } from "lucide-react";
 import { useState } from "react";
 
 const HERO_BG =
@@ -37,8 +37,8 @@ export default function Formacao() {
       setLastName("");
       setEmail("");
       setConsent(false);
-      // Resetar mensagem de sucesso após 5 segundos
-      setTimeout(() => setSubmitted(false), 5000);
+      // Resetar mensagem de sucesso após 8 segundos
+      setTimeout(() => setSubmitted(false), 8000);
     } catch (err) {
       setError("Ocorreu um erro. Por favor, tente novamente.");
     } finally {
@@ -155,6 +155,32 @@ export default function Formacao() {
           .animate-spin {
             animation: spin 1s linear infinite;
           }
+          @keyframes slideIn {
+            from {
+              opacity: 0;
+              transform: translateY(10px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+          .animate-slide-in {
+            animation: slideIn 0.5s ease-out;
+          }
+          @keyframes fadeOut {
+            from {
+              opacity: 1;
+              transform: translateY(0);
+            }
+            to {
+              opacity: 0;
+              transform: translateY(-10px);
+            }
+          }
+          .animate-fade-out {
+            animation: fadeOut 0.5s ease-out 7.5s forwards;
+          }
         `}</style>
         <div className="container">
           <div className="max-w-2xl mx-auto">
@@ -176,16 +202,57 @@ export default function Formacao() {
 
             {submitted ? (
               <div
-                className="flex items-center justify-center gap-3 p-4 rounded-lg"
-                style={{ background: "oklch(0.85 0.1 140)" }}
+                className="animate-slide-in animate-fade-out p-8 rounded-lg text-center"
+                style={{
+                  background: "linear-gradient(135deg, oklch(0.85 0.1 140) 0%, oklch(0.9 0.08 150) 100%)",
+                  border: "1px solid oklch(0.7 0.12 140)",
+                }}
               >
-                <CheckCircle size={24} style={{ color: "oklch(0.45 0.15 140)" }} />
-                <p
-                  className="font-body font-semibold"
+                <div className="flex justify-center mb-4">
+                  <div
+                    className="p-3 rounded-full"
+                    style={{ background: "oklch(0.45 0.15 140)" }}
+                  >
+                    <CheckCircle size={40} style={{ color: "white" }} />
+                  </div>
+                </div>
+                <h4
+                  className="font-display text-2xl font-semibold mb-2"
                   style={{ color: "oklch(0.45 0.15 140)" }}
                 >
-                  Obrigado! Receberá uma notificação em breve.
+                  Obrigado, {firstName}!
+                </h4>
+                <p
+                  className="font-body text-base mb-4"
+                  style={{ color: "oklch(0.4 0.12 140)" }}
+                >
+                  Confirmámos o seu interesse nos nossos programas de formação. Receberá uma notificação em breve quando os cursos forem lançados.
                 </p>
+                <p
+                  className="font-body text-sm"
+                  style={{ color: "oklch(0.35 0.1 140)" }}
+                >
+                  Enquanto isso, pode explorar os nossos serviços de consultoria e análise de mercado.
+                </p>
+                <div className="flex justify-center gap-3 mt-6">
+                  <a
+                    href="/servicos"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-body font-semibold transition-all duration-200"
+                    style={{
+                      background: "oklch(0.45 0.15 140)",
+                      color: "white",
+                    }}
+                    onMouseEnter={(e) => {
+                      (e.target as HTMLElement).style.opacity = "0.9";
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.target as HTMLElement).style.opacity = "1";
+                    }}
+                  >
+                    Ver Serviços
+                    <ArrowRight size={16} />
+                  </a>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
