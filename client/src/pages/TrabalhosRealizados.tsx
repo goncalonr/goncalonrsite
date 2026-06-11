@@ -90,33 +90,6 @@ const serviceCategories = [
 ];
 
 const works: Work[] = [
-  // Consultoria em Investimento Imobiliário
-  {
-    title: "Consultoria em processo de M&A para Colégio Internacional",
-    description: "Assessoria estratégica em processo de fusão e aquisição.",
-    category: "consultoria",
-  },
-  {
-    title: "Montagem de Dossier de Financiamento para projeto de Alojamento Local em Lisboa",
-    description: "Estruturação de documentação financeira para angariação de financiamento.",
-    category: "consultoria",
-  },
-  {
-    title: "Análise de mercado na região de Lisboa para investimentos em buy-to-let",
-    description: "Análise de oportunidades de investimento para investidor particular.",
-    category: "consultoria",
-  },
-  {
-    title: "Procurement de edifício de escritórios para Family Office português",
-    description: "Identificação e aquisição de espaço de escritórios adequado.",
-    category: "consultoria",
-  },
-  {
-    title: "Procurement de imóveis de buy-to-let para investidor particular",
-    description: "Seleção e aquisição de imóveis para investimento em arrendamento.",
-    category: "consultoria",
-  },
-
   // Avaliação Imobiliária
   {
     title: "Avaliação de Hotel de 4 estrelas em Lisboa para empresa portuguesa",
@@ -144,6 +117,18 @@ const works: Work[] = [
     category: "avaliacao",
   },
 
+  // Promoção Imobiliária
+  {
+    title: "Estudo de Mercado e definição de produto para desenvolvimento de projeto residencial em Ponta Delgada",
+    description: "Análise de mercado e estratégia de produto para Promotor Imobiliário nacional.",
+    category: "promocao",
+  },
+  {
+    title: "Estudo de Mercado e definição de produto para imóveis de investimento propriedade de Banco português",
+    description: "Análise de oportunidades e estratégia de desenvolvimento.",
+    category: "promocao",
+  },
+
   // Análise & Estudos de Mercado
   {
     title: "Plano estratégico de desenvolvimento imobiliário para portfolio de imóveis em Lisboa",
@@ -165,15 +150,32 @@ const works: Work[] = [
     description: "Análise de carteiras de NPL no âmbito de processo de análise de investimentos.",
     category: "analise",
   },
+
+  // Consultoria em Investimento Imobiliário
   {
-    title: "Estudo de Mercado e definição de produto para desenvolvimento de projeto residencial em Ponta Delgada",
-    description: "Análise de mercado e posicionamento de produto para Promotor Imobiliário nacional.",
-    category: "analise",
+    title: "Consultoria em processo de M&A para Colégio Internacional",
+    description: "Assessoria estratégica em processo de fusão e aquisição.",
+    category: "consultoria",
   },
   {
-    title: "Estudo de Mercado e definição de produto para imóveis de investimento",
-    description: "Análise de oportunidades para carteira de imóveis de Banco português.",
-    category: "analise",
+    title: "Montagem de Dossier de Financiamento para projeto de Alojamento Local em Lisboa",
+    description: "Estruturação de documentação financeira para angariação de financiamento.",
+    category: "consultoria",
+  },
+  {
+    title: "Análise de mercado na região de Lisboa para investimentos em buy-to-let",
+    description: "Análise de oportunidades de investimento para investidor particular.",
+    category: "consultoria",
+  },
+  {
+    title: "Procurement de edifício de escritórios para Family Office português",
+    description: "Identificação e aquisição de espaço de escritórios adequado.",
+    category: "consultoria",
+  },
+  {
+    title: "Procurement de imóveis de buy-to-let para investidor particular",
+    description: "Seleção e aquisição de imóveis para investimento em arrendamento.",
+    category: "consultoria",
   },
 
   // Formação & Docência
@@ -196,18 +198,6 @@ const works: Work[] = [
     title: "Desenvolvimento de diversos planos de formação em Finanças e Investimentos Imobiliários",
     description: "Programas de formação customizados para empresas de mediação imobiliária.",
     category: "formacao",
-  },
-
-  // Promoção Imobiliária
-  {
-    title: "Estudo de Mercado e definição de produto para desenvolvimento de projeto residencial em Ponta Delgada",
-    description: "Análise de mercado e estratégia de produto para Promotor Imobiliário nacional.",
-    category: "promocao",
-  },
-  {
-    title: "Estudo de Mercado e definição de produto para imóveis de investimento propriedade de Banco português",
-    description: "Análise de oportunidades e estratégia de desenvolvimento.",
-    category: "promocao",
   },
 
   // Conferências & Media
