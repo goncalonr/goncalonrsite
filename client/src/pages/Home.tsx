@@ -156,7 +156,7 @@ export default function Home() {
               className="font-body text-base md:text-lg leading-relaxed mb-8 max-w-lg"
               style={{ color: "rgba(255,255,255,0.85)" }}
             >
-              Consultor em Finanças Imobiliárias com mais de 25 anos de experiência.
+              Consultor em Finanças Imobiliárias com quase 30 anos de experiência.
               Coordenador de Pós-Graduação no ISCTE Executive Education, autor, palestrante
               e fundador do blogue{" "}
               <a

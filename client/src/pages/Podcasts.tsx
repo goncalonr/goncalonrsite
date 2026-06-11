@@ -37,59 +37,59 @@ function useReveal() {
 const iaEpisodes = [
   {
     ep: "Ep. 8",
+    title: "Mercado Imobiliário em Transformação",
+    description: "Análise das tendências e desafios do mercado imobiliário em 2026.",
+    date: "2026",
+    url: "https://open.spotify.com/episode/1I00a2NkAwklHiT7j3Nhw9",
+  },
+  {
+    ep: "Ep. 7",
     title: "O Mercado de Habitação Premium em Portugal",
     description: "Análise do mais recente estudo da Porta da Frente | Christie's sobre o mercado high-end de habitação em Portugal.",
     date: "2026",
     url: "https://open.spotify.com/episode/7uNX4Ny2eh2z0bV4IFQ2Qv",
   },
   {
-    ep: "Ep. 7",
+    ep: "Ep. 6",
     title: "Estudos de Mercado",
     description: "Como se deve realizar um estudo de mercado imobiliário e a sua importância na análise de projetos de investimento.",
     date: "2026",
     url: "https://open.spotify.com/episode/2apPWA85a3zk5gjeGj1USS",
   },
   {
-    ep: "Ep. 6",
+    ep: "Ep. 5",
     title: "Como angariar FSBO's?",
     description: "Como angariar FSBO's – For Sale By Owners – e qual a importância da partilha na mediação imobiliária.",
     date: "2026",
     url: "https://open.spotify.com/episode/5SHAYym42f5nuJ3KxaDiNm",
   },
   {
-    ep: "Ep. 5",
+    ep: "Ep. 4",
     title: "Investimento em Buy-to-Let",
     description: "Análise dos principais aspetos do investimento em habitação para arrendamento e as regras essenciais a seguir.",
     date: "2026",
     url: "https://open.spotify.com/episode/7Gk5CGZmgtHaTlMzdrvl2V",
   },
   {
-    ep: "Ep. 4",
+    ep: "Ep. 3",
     title: "Inflação e Imobiliário",
     description: "Como reage o mercado imobiliário em momentos de inflação elevada e qual o impacto das taxas de juro.",
     date: "2026",
     url: "https://open.spotify.com/episode/0B6k4TLnihw9nmaWjOAqQ7",
   },
   {
-    ep: "Ep. 3",
+    ep: "Ep. 2",
     title: "Habitação: oferta vs. procura",
     description: "Debate sobre a evolução da oferta e procura habitacional em Portugal e os seus efeitos no mercado.",
     date: "2026",
     url: "https://open.spotify.com/episode/1k7RxPgXRhXK6y6pZiOr9B",
   },
   {
-    ep: "Ep. 2",
+    ep: "Ep. 1",
     title: "Habitação Social ou Subsídios de Renda?",
     description: "Qual a melhor forma de providenciar habitação a segmentos de mercado com menos recursos económicos.",
     date: "2026",
     url: "https://open.spotify.com/episode/4U6y8ahHdGoY77YC1Udh8U",
-  },
-  {
-    ep: "Ep. 1",
-    title: "Estreia do Podcast IA",
-    description: "Primeiro episódio do podcast IA – Imobiliário Alavancado.",
-    date: "2025",
-    url: "https://open.spotify.com/show/7uzLc21cZ2SN4DBx3k0NjR",
   },
 ];
 
@@ -124,7 +124,7 @@ const maisValiaEpisodes = [
     guest: "Gonçalo Abreu, co-Founder da Alfredo AI",
     description: "Conversa sobre o papel da tecnologia no desenvolvimento do setor e as tendências da inteligência artificial.",
     date: "2025",
-    url: "https://open.spotify.com/episode/4DCYuSkjrfjKSrJdRbwUqk",
+    url: "https://open.spotify.com/episode/3qRmnr681wprBQsdGVosxY",
   },
   {
     ep: "Ep. 2",
@@ -153,16 +153,16 @@ export default function Podcasts() {
     <div className="min-h-screen">
       {/* Page Header */}
       <section
-        className="relative py-28 md:py-36"
+        className="relative py-28 md:py-36 flex items-end"
         style={{
           backgroundImage: `url(${PODCAST_BG})`,
           backgroundSize: "cover",
-          backgroundPosition: "center",
+          backgroundPosition: "center top",
         }}
       >
         <div
           className="absolute inset-0"
-          style={{ background: "linear-gradient(90deg, rgba(27,42,74,0.95) 0%, rgba(27,42,74,0.7) 100%)" }}
+          style={{ background: "linear-gradient(180deg, rgba(27,42,74,0.7) 0%, rgba(27,42,74,0.9) 100%)" }}
         />
         <div className="container relative z-10 pt-20">
           <p className="section-label mb-3" style={{ color: "oklch(0.72 0.12 75)" }}>
@@ -172,265 +172,258 @@ export default function Podcasts() {
             className="font-display text-5xl md:text-6xl font-semibold"
             style={{ color: "white" }}
           >
-            Podcasts &amp; Áudio
+            Podcasts & Áudio
           </h1>
           <div className="w-12 h-0.5 mt-5" style={{ background: "oklch(0.72 0.12 75)" }} />
-          <p
-            className="font-body text-base md:text-lg mt-6 max-w-xl leading-relaxed"
-            style={{ color: "rgba(255,255,255,0.8)" }}
-          >
-            Mentor e produtor do podcast IA – Imobiliário Alavancado, e anteriormente
-            anfitrião do podcast Mais Valia no Doutor Finanças.
-          </p>
         </div>
       </section>
 
-      {/* Podcast IA */}
-      <section
-        ref={iaRef}
-        className="py-20 md:py-28"
-        style={{ background: "white" }}
-      >
+      {/* IA Podcast */}
+      <section ref={iaRef} className="py-20 md:py-28" style={{ background: "white" }}>
         <div className="container">
-          <div className="flex flex-col md:flex-row md:items-start gap-8 mb-12">
-            <div className="flex-1">
-              <p className="reveal section-label mb-3" style={{ color: "oklch(0.72 0.12 75)" }}>
-                Podcast Atual
-              </p>
-              <h2
-                className="reveal font-display text-4xl md:text-5xl font-semibold mb-3"
-                style={{ color: "oklch(0.22 0.06 250)" }}
+          <div className="max-w-4xl mx-auto">
+            <div className="reveal flex items-center gap-4 mb-8">
+              <div
+                className="w-12 h-12 flex items-center justify-center flex-shrink-0"
+                style={{ background: "oklch(0.72 0.12 75)", color: "white" }}
               >
-                IA – Imobiliário Alavancado
-              </h2>
-              <div className="reveal w-10 h-0.5 mb-5" style={{ background: "oklch(0.72 0.12 75)" }} />
-              <p className="reveal font-body text-base leading-relaxed max-w-xl" style={{ color: "oklch(0.42 0.02 250)" }}>
-                Podcast do Out of the Box com episódios sobre análise de mercado, estudos
-                imobiliários, investimento, inflação e habitação, com recurso a inteligência
-                artificial e conhecimento especializado.
-              </p>
+                <Mic size={24} />
+              </div>
+              <div>
+                <p className="section-label mb-1" style={{ color: "oklch(0.72 0.12 75)" }}>
+                  Podcast Original
+                </p>
+                <h2
+                  className="font-display text-3xl md:text-4xl font-semibold"
+                  style={{ color: "oklch(0.22 0.06 250)" }}
+                >
+                  IA – Imobiliário Alavancado
+                </h2>
+              </div>
             </div>
-            <div className="reveal flex-shrink-0">
+
+            <p
+              className="reveal font-body text-base leading-relaxed mb-12"
+              style={{ color: "oklch(0.38 0.02 250)" }}
+            >
+              Um podcast totalmente gerado por recurso a inteligência artificial e dedicado aos mais diversos temas das
+              Finanças e Investimentos Imobiliários. Explore análises de mercado, estratégias de investimento e
+              tendências do setor.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {iaEpisodes.map((ep, i) => (
+                <a
+                  key={i}
+                  href={ep.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="reveal group p-6 border rounded-lg transition-all hover:shadow-lg hover:border-opacity-100"
+                  style={{
+                    borderColor: "oklch(0.88 0.005 250)",
+                    transitionDelay: `${i * 80}ms`,
+                  }}
+                >
+                  <div className="flex items-start justify-between mb-3">
+                    <span
+                      className="font-body text-xs font-bold tracking-widest uppercase"
+                      style={{ color: "oklch(0.72 0.12 75)" }}
+                    >
+                      {ep.ep}
+                    </span>
+                    <Play
+                      size={16}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity"
+                      style={{ color: "oklch(0.72 0.12 75)" }}
+                    />
+                  </div>
+                  <h3
+                    className="font-display text-lg font-semibold mb-2 group-hover:underline"
+                    style={{ color: "oklch(0.22 0.06 250)" }}
+                  >
+                    {ep.title}
+                  </h3>
+                  <p
+                    className="font-body text-sm leading-relaxed mb-4"
+                    style={{ color: "oklch(0.52 0.02 250)" }}
+                  >
+                    {ep.description}
+                  </p>
+                  <p
+                    className="font-body text-xs"
+                    style={{ color: "oklch(0.62 0.02 250)" }}
+                  >
+                    {ep.date}
+                  </p>
+                </a>
+              ))}
+            </div>
+
+            <div className="reveal mt-8 text-center">
               <a
                 href="https://open.spotify.com/show/7uzLc21cZ2SN4DBx3k0NjR"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 font-body text-xs font-bold tracking-widest uppercase transition-all duration-200"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg transition-all"
                 style={{
-                  border: "1px solid oklch(0.22 0.06 250)",
-                  color: "oklch(0.22 0.06 250)",
-                  textDecoration: "none",
-                }}
-                onMouseEnter={(e) => {
-                  const el = e.currentTarget as HTMLAnchorElement;
-                  el.style.background = "oklch(0.22 0.06 250)";
-                  el.style.color = "white";
-                }}
-                onMouseLeave={(e) => {
-                  const el = e.currentTarget as HTMLAnchorElement;
-                  el.style.background = "transparent";
-                  el.style.color = "oklch(0.22 0.06 250)";
+                  background: "oklch(0.72 0.12 75)",
+                  color: "white",
                 }}
               >
-                <Music size={12} /> Ouvir no Spotify
+                Ouvir no Spotify
+                <ExternalLink size={16} />
               </a>
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {iaEpisodes.map((ep, i) => (
-              <a
-                key={i}
-                href={ep.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="reveal article-card block p-7 group"
-                style={{
-                  border: "1px solid oklch(0.9 0.005 250)",
-                  textDecoration: "none",
-                  transitionDelay: `${i * 80}ms`,
-                }}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <span
-                    className="font-body text-xs font-bold tracking-widest uppercase px-2.5 py-1"
-                    style={{ background: "oklch(0.22 0.06 250)", color: "oklch(0.72 0.12 75)" }}
-                  >
-                    {ep.ep}
-                  </span>
-                  <Music size={14} style={{ color: "oklch(0.72 0.12 75)" }} />
-                </div>
-                <h3
-                  className="font-display text-lg font-semibold mb-2 leading-snug group-hover:text-[oklch(0.72_0.12_75)] transition-colors duration-200"
-                  style={{ color: "oklch(0.22 0.06 250)" }}
-                >
-                  {ep.title}
-                </h3>
-                <p
-                  className="font-body text-sm leading-relaxed mb-4"
-                  style={{ color: "oklch(0.52 0.02 250)" }}
-                >
-                  {ep.description}
-                </p>
-                <p className="font-body text-xs" style={{ color: "oklch(0.72 0.01 250)" }}>
-                  {ep.date}
-                </p>
-              </a>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* Podcast Mais Valia */}
+      {/* Mais Valia Podcast */}
       <section
         ref={maisValiaRef}
         className="py-20 md:py-28"
         style={{ background: "oklch(0.97 0.003 250)" }}
       >
         <div className="container">
-          <div className="flex flex-col md:flex-row md:items-start gap-8 mb-12">
-            <div className="flex-1">
-              <p className="reveal section-label mb-3" style={{ color: "oklch(0.72 0.12 75)" }}>
-                Podcast Anterior
-              </p>
-              <h2
-                className="reveal font-display text-4xl md:text-5xl font-semibold mb-3"
-                style={{ color: "oklch(0.22 0.06 250)" }}
+          <div className="max-w-4xl mx-auto">
+            <div className="reveal flex items-center gap-4 mb-8">
+              <div
+                className="w-12 h-12 flex items-center justify-center flex-shrink-0"
+                style={{ background: "oklch(0.22 0.06 250)", color: "white" }}
               >
-                Mais Valia
-              </h2>
-              <div className="reveal w-10 h-0.5 mb-5" style={{ background: "oklch(0.72 0.12 75)" }} />
-              <p className="reveal font-body text-base leading-relaxed max-w-xl" style={{ color: "oklch(0.42 0.02 250)" }}>
-                Podcast do Doutor Finanças orientado para o setor imobiliário, que foi
-                conduzido por Gonçalo Nascimento Rodrigues. Entrevistas com profissionais,
-                promotores e especialistas do mercado imobiliário português.
-              </p>
-            </div>
-            <div className="reveal flex-shrink-0">
-              <a
-                href="https://open.spotify.com/show/2UkBxChGfXc74io2D9ak2U"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 font-body text-xs font-bold tracking-widest uppercase transition-all duration-200"
-                style={{
-                  border: "1px solid oklch(0.22 0.06 250)",
-                  color: "oklch(0.22 0.06 250)",
-                  textDecoration: "none",
-                }}
-                onMouseEnter={(e) => {
-                  const el = e.currentTarget as HTMLAnchorElement;
-                  el.style.background = "oklch(0.22 0.06 250)";
-                  el.style.color = "white";
-                }}
-                onMouseLeave={(e) => {
-                  const el = e.currentTarget as HTMLAnchorElement;
-                  el.style.background = "transparent";
-                  el.style.color = "oklch(0.22 0.06 250)";
-                }}
-              >
-                <ExternalLink size={12} /> Ver Episódios
-              </a>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {maisValiaEpisodes.map((ep, i) => (
-              <a
-                key={i}
-                href={ep.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="reveal article-card block bg-white p-7 group"
-                style={{
-                  border: "1px solid oklch(0.9 0.005 250)",
-                  textDecoration: "none",
-                  transitionDelay: `${i * 80}ms`,
-                }}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <span
-                    className="font-body text-xs font-bold tracking-widest uppercase px-2.5 py-1"
-                    style={{ background: "oklch(0.45 0.15 250)", color: "white" }}
-                  >
-                    {ep.ep}
-                  </span>
-                  <Mic size={14} style={{ color: "oklch(0.45 0.15 250)" }} />
-                </div>
-                <h3
-                  className="font-display text-lg font-semibold mb-2 leading-snug group-hover:text-[oklch(0.72_0.12_75)] transition-colors duration-200"
+                <Music size={24} />
+              </div>
+              <div>
+                <p className="section-label mb-1" style={{ color: "oklch(0.72 0.12 75)" }}>
+                  Podcast Anterior
+                </p>
+                <h2
+                  className="font-display text-3xl md:text-4xl font-semibold"
                   style={{ color: "oklch(0.22 0.06 250)" }}
                 >
-                  {ep.title}
-                </h3>
-                {ep.guest && (
-                  <p
-                    className="font-body text-xs font-bold mb-3"
-                    style={{ color: "oklch(0.45 0.15 250)" }}
-                  >
-                    {ep.guest}
-                  </p>
-                )}
-                <p
-                  className="font-body text-sm leading-relaxed mb-4"
-                  style={{ color: "oklch(0.52 0.02 250)" }}
+                  Mais Valia
+                </h2>
+              </div>
+            </div>
+
+            <p
+              className="reveal font-body text-base leading-relaxed mb-12"
+              style={{ color: "oklch(0.38 0.02 250)" }}
+            >
+              Podcast produzido pelo Doutor Finanças com entrevistas a profissionais, promotores e especialistas do
+              mercado imobiliário português. Uma série de conversas sobre tendências, desafios e oportunidades no
+              setor.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {maisValiaEpisodes.map((ep, i) => (
+                <a
+                  key={i}
+                  href={ep.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="reveal group p-6 border rounded-lg transition-all hover:shadow-lg hover:border-opacity-100"
+                  style={{
+                    borderColor: "oklch(0.88 0.005 250)",
+                    transitionDelay: `${i * 80}ms`,
+                  }}
                 >
-                  {ep.description}
-                </p>
-                <p className="font-body text-xs" style={{ color: "oklch(0.72 0.01 250)" }}>
-                  {ep.date}
-                </p>
+                  <div className="flex items-start justify-between mb-3">
+                    <span
+                      className="font-body text-xs font-bold tracking-widest uppercase"
+                      style={{ color: "oklch(0.72 0.12 75)" }}
+                    >
+                      {ep.ep}
+                    </span>
+                    <Play
+                      size={16}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity"
+                      style={{ color: "oklch(0.72 0.12 75)" }}
+                    />
+                  </div>
+                  <h3
+                    className="font-display text-lg font-semibold mb-1 group-hover:underline"
+                    style={{ color: "oklch(0.22 0.06 250)" }}
+                  >
+                    {ep.title}
+                  </h3>
+                  {ep.guest && (
+                    <p
+                      className="font-body text-sm font-semibold mb-2"
+                      style={{ color: "oklch(0.72 0.12 75)" }}
+                    >
+                      com {ep.guest}
+                    </p>
+                  )}
+                  <p
+                    className="font-body text-sm leading-relaxed mb-4"
+                    style={{ color: "oklch(0.52 0.02 250)" }}
+                  >
+                    {ep.description}
+                  </p>
+                  <p
+                    className="font-body text-xs"
+                    style={{ color: "oklch(0.62 0.02 250)" }}
+                  >
+                    {ep.date}
+                  </p>
+                </a>
+              ))}
+            </div>
+
+            <div className="reveal mt-8 text-center">
+              <a
+                href="https://open.spotify.com/show/7uzLc21cZ2SN4DBx3k0NjR"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg transition-all"
+                style={{
+                  background: "oklch(0.22 0.06 250)",
+                  color: "white",
+                }}
+              >
+                Ouvir no Spotify
+                <ExternalLink size={16} />
               </a>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* YouTube Channel */}
-      <section
-        ref={youtubeRef}
-        className="py-20 md:py-28"
-        style={{ background: "oklch(0.22 0.06 250)" }}
-      >
+      {/* YouTube */}
+      <section ref={youtubeRef} className="py-20 md:py-28" style={{ background: "white" }}>
         <div className="container">
-          <div className="max-w-2xl">
+          <div className="max-w-4xl mx-auto text-center">
             <p className="reveal section-label mb-4" style={{ color: "oklch(0.72 0.12 75)" }}>
-              YouTube
+              Vídeos
             </p>
             <h2
-              className="reveal font-display text-4xl md:text-5xl font-semibold mb-5"
-              style={{ color: "white" }}
+              className="reveal font-display text-3xl md:text-4xl font-semibold mb-6"
+              style={{ color: "oklch(0.22 0.06 250)" }}
             >
-              Canal YouTube
+              YouTube
             </h2>
-            <div className="reveal w-12 h-0.5 mb-6" style={{ background: "oklch(0.72 0.12 75)" }} />
             <p
               className="reveal font-body text-base leading-relaxed mb-8"
-              style={{ color: "rgba(255,255,255,0.75)" }}
+              style={{ color: "oklch(0.38 0.02 250)" }}
             >
-              Canal com mais de 45 vídeos sobre o mercado imobiliário português —
-              análises de mercado, tendências, taxas de juro, crowdfunding imobiliário,
-              e muito mais.
+              Acompanhe análises, comentários e entrevistas sobre o mercado imobiliário português no canal YouTube.
             </p>
-            <a
-              href="https://www.youtube.com/c/GoncaloNascimentoRodrigues"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="reveal flex items-center gap-2 px-7 py-3.5 font-body text-sm font-bold tracking-widest uppercase transition-all duration-200"
-              style={{
-                background: "oklch(0.72 0.12 75)",
-                color: "white",
-                textDecoration: "none",
-                display: "inline-flex",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background = "oklch(0.65 0.12 75)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background = "oklch(0.72 0.12 75)";
-              }}
-            >
-              <Play size={14} /> Ver Canal
-            </a>
+            <div className="reveal">
+              <a
+                href="https://www.youtube.com/c/GoncaloNascimentoRodrigues"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg transition-all"
+                style={{
+                  background: "oklch(0.72 0.12 75)",
+                  color: "white",
+                }}
+              >
+                Ver no YouTube
+                <ExternalLink size={16} />
+              </a>
+            </div>
           </div>
         </div>
       </section>

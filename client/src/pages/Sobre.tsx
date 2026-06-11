@@ -189,14 +189,14 @@ export default function Sobre() {
                 <strong>ISCTE Executive Education</strong>, onde forma profissionais do
                 setor, e exerce atividade como perito avaliador de imóveis desde 2009, com
                 inscrição na CMVM (AVFII/09/046) e membro da ANAI. É também{" "}
-              É também <strong>Advisor</strong> na <strong>Point Conception Capital</strong>.
+                <strong>Advisor</strong> na <strong>Point Conception Capital</strong>.
               </p>
               <p>
-                Detém um Curso de Real Estate Economics and Finance pela London School of
-                Economics and Political Science (LSE), um master em Gestão e Finanças
-                Imobiliárias e um master em Finanças, ambos pelo ISCTE Business School, além
-                de uma licenciatura em Gestão de Empresas pela Universidade Católica
-                Portuguesa.
+                Detém um Curso de Real Estate Economics and Finance pela{" "}
+                <strong>London School of Economics and Political Science (LSE)</strong>, um
+                master em Gestão e Finanças Imobiliárias e um master em Finanças, ambos pelo
+                ISCTE Business School, além de uma licenciatura em Gestão de Empresas pela
+                Universidade Católica Portuguesa.
               </p>
               <p>
                 É fundador e autor do blogue{" "}
@@ -223,10 +223,10 @@ export default function Sobre() {
               <p>
                 Foi anfitrião do podcast <strong>Mais Valia</strong> (Doutor Finanças) e é
                 atualmente mentor e produtor do podcast{" "}
-                <strong>IA – Imobiliário Alavancado</strong>, dedicado ao impacto da
-                inteligência artificial no setor imobiliário. Participa regularmente como
-                convidado em entrevistas, comentários e conferências sobre o mercado
-                imobiliário português.
+                <strong>IA – Imobiliário Alavancado</strong>, um podcast totalmente gerado por
+                recurso a inteligência artificial e dedicado aos mais diversos temas das
+                Finanças e Investimentos Imobiliários. Participa regularmente como convidado em
+                entrevistas, comentários e conferências sobre o mercado imobiliário português.
               </p>
             </div>
             </div>

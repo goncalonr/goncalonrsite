@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect, useRef } from "react";
-import { Linkedin, Youtube, Mail, MapPin, Send, CheckCircle } from "lucide-react";
+import { Linkedin, Youtube, Mail, MapPin, Send, CheckCircle, Facebook } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
@@ -247,18 +247,16 @@ export default function Contacto() {
                       url: "https://www.youtube.com/c/GoncaloNascimentoRodrigues",
                     },
                     {
+                      icon: <Facebook size={16} />,
+                      label: "Facebook",
+                      url: "https://www.facebook.com/goncalo.n.rodrigues.1/",
+                    },
+                    {
                       icon: (
                         <span className="font-body text-xs font-bold">OTB</span>
                       ),
                       label: "Out of the Box",
                       url: "https://outofthebox.pt/author/goncalo-nascimento-rodrigues/",
-                    },
-                    {
-                      icon: (
-                        <span className="font-body text-xs font-bold">DF</span>
-                      ),
-                      label: "Doutor Finanças",
-                      url: "https://www.doutorfinancas.pt/autor/goncalo-nascimento-rodrigues/",
                     },
                   ].map((social) => (
                     <a

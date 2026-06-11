@@ -55,7 +55,7 @@ const services = [
     icon: <Award size={32} />,
     title: "Avaliação Imobiliária",
     description:
-      "Perito Avaliador de Fundos de Investimento Imobiliário credenciado pela CMVM (AVFII/09/046) e membro da ANAI. Realização de avaliações para fundos de investimento, entidades bancárias, investidores privados e processos de contencioso.",
+      "Perito Avaliador de Fundos de Investimento Imobiliário credenciado pela CMVM (AVFII/09/046) e membro da ANAI. Realização de avaliações para fundos de investimento, entidades bancárias e investidores privados e institucionais.",
     details: [
       "Avaliação para fundos de investimento imobiliário",
       "Avaliação para entidades bancárias e financeiras",
@@ -157,7 +157,7 @@ export default function Servicos() {
             style={{ color: "rgba(255,255,255,0.8)" }}
           >
             Consultoria especializada em finanças imobiliárias, avaliação, formação e
-            análise de mercado, com mais de 25 anos de experiência no setor.
+            análise de mercado, com quase 30 anos de experiência no setor.
           </p>
         </div>
       </section>
