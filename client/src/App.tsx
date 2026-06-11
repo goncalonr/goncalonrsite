@@ -19,6 +19,7 @@ import Podcasts from "./pages/Podcasts";
 import Media from "./pages/Media";
 import Contacto from "./pages/Contacto";
 import TrabalhosRealizados from "./pages/TrabalhosRealizados";
+import Formacao from "./pages/Formacao";
 import { useEffect } from "react";
 
 function ScrollToTop() {
@@ -43,6 +44,7 @@ function Router() {
           <Route path="/podcasts" component={Podcasts} />
           <Route path="/media" component={Media} />
           <Route path="/trabalhos-realizados" component={TrabalhosRealizados} />
+          <Route path="/formacao" component={Formacao} />
           <Route path="/contacto" component={Contacto} />
           <Route path="/404" component={NotFound} />
           <Route component={NotFound} />
