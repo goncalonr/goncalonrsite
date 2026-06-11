@@ -29,7 +29,7 @@ export const appRouter = router({
           name: z.string().min(1, "Nome é obrigatório"),
           email: z.string().email("Email inválido"),
           subject: z.string().min(1, "Assunto é obrigatório"),
-          message: z.string().min(10, "Mensagem deve ter pelo menos 10 caracteres"),
+          message: z.string().min(5, "Mensagem deve ter pelo menos 5 caracteres"),
         })
       )
       .mutation(async ({ input }) => {
